@@ -33,6 +33,7 @@ Rough content (on no particular order):
 - The benefit of this separate of light and heavy computation, is that the heavy computation can be added as a layer on top of any blockchain without impacting performance, and without having to change the blockchain software
 - Argue that the coprocessor can be either FHE, PHE, MPC, or even enclave based -- the KMS and trusted contracts stay the same; however, the KMS is only relevant in the FHE+PHE setting, and not eg in the MPC setting. In fact, one could run several concrete computations against the same symbolic computations at once (for eg seamless fall back in case one is broken)
 - Onchain commitments allow fraud proofs, and take away need for consensus to exist for older ciphertexts (and shares in case of MpcCoprocessor)
+- Let's treat the KMS as part of the FHE coprocessor; makes sense and makes it easier to fit with MPC and Enclave coprocessor
 
 Audience is as you discovered: "hackers" (software engineers) instead of cryptographers.
 

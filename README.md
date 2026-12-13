@@ -42,7 +42,16 @@ Math is rendered in one of two ways, both using MathJax 4.1.3's CHTML output (HT
 - `make serve` (development): MathJax renders the math in the browser, so changes show up as soon as you save. GitHub Pages' own build also works this way.
 - `make build` and `make preview` (production): Jekyll builds with `_config.prerender.yml` added, which leaves out the MathJax script, then `_scripts/prerender-math.js` renders the math into each page, with hidden MathML for screen readers. Readers don't load or run MathJax, only its fonts, and math shows even with JavaScript off. A TeX error, including an undefined macro, fails the build instead of showing up in red on the page.
 
-The settings (TeX delimiters, a post's `math_macros`, where MathJax's fonts are, and whether the page has handwritten math) are written once into each math page by `_includes/mathjax.html`, and both ways read them from there. On posts with `handwritten: true`, both also draw display math as handwritten figures (see "Handwritten figures"); everything else is plain MathJax. The RSS feed is not rendered and still contains the raw TeX.
+The settings (TeX delimiters, a post's `math_macros`, where MathJax's fonts are, and whether the page has handwritten math) are written once into each math page by `_includes/mathjax.html`, and both ways read them from there. On posts with `handwritten: true`, both also draw display math as handwritten figures (see "Handwritten figures"); everything else is plain MathJax.
+
+The RSS feed (`feed.xml`) isn't rendered, and feed readers don't run MathJax, so a math post would show raw TeX there. Instead, the feed shows only the post's summary, with a link to the post. Add this to the front matter of math posts, which makes `description`, the field the feed reads, the same as `summary`, the one the front page shows:
+
+```yaml
+summary:    &summary "..."
+description: *summary
+feed:
+  excerpt_only: true
+```
 
 A post can define its own TeX macros under `math_macros` in its front matter, written without the leading backslash and in single quotes so YAML keeps the backslashes, e.g. `x: '\class{math-green}{x}'` lets the post write `\x` for a green x. A macro with arguments is a list of the definition and the number of arguments, e.g. `arr: ['\mathrel{\class{math-#1}{\longmapsto}}', 1]` lets the post write `\arr{blue}` for a blue arrow. See the Paillier part 1 and Secure Aggregation part 1 posts for examples.
 
@@ -80,6 +89,8 @@ MathJax lays it out, and `js/handwritten-math.js` draws every symbol in the hand
 
 When a post shows the same values in many figures, define each once as a macro and build the figures from those. Secure Aggregation part 1 does this for its example: `\vect{blue}{s_{01}}{644\\280}` is a labeled blue vector, defined once as `\sab`, so a figure reads `\xa \arr{blue} \saa , \sab , \sac`. See its front matter for the helpers (labeled vectors, colored arrows, weights, bracketed columns).
 
+Figures are centered and scroll sideways on their own when they're wider than the column, such as on phones; the page itself doesn't.
+
 Keep spacing out of CSS: MathJax sizes brackets from its own layout, so padding added with CSS makes contents stick out of them. Use TeX instead, such as `\\[0.6em]` for more room after a row. Derivations (`\begin{aligned}`) already get extra room between rows.
 
 ### Diagrams
@@ -101,8 +112,6 @@ The files can be edited by hand or in [Inkscape](https://inkscape.org/). Inkscap
 - Give each diagram's arrowhead its own name, such as `secagg-arrow` and `paillier-arrow`: all diagrams on a page share one set of names.
 - Save with File > Save As, as "Plain SVG". Inkscape's own format adds markup the site doesn't need.
 - Keep the file free of blank lines: the post's Markdown would end the diagram at the first one.
-
-Figures are centered and scroll sideways on their own when they're wider than the column, such as on phones; the page itself doesn't.
 
 ### Turning off handwritten math
 

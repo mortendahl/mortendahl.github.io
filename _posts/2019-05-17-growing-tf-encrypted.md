@@ -5,7 +5,7 @@ subtitle:   "And Officially Becoming a Community Project"
 date:       2019-05-17 10:00:00
 author:     "Morten Dahl"
 header-img: "assets/tfe/colony.jpg"
-summary:    "What started as an experiment less than two years ago is growing up and moving into its own home! TF Encrypted has seen tremendous growth thanks to partner contributions and with this move we want to further cement its community nature."
+description: "What started as an experiment less than two years ago is growing up and moving into its own home! TF Encrypted has seen tremendous growth thanks to partner contributions and with this move we want to further cement its community nature."
 ---
 
 What [started out as a side project](/2018/03/01/secure-computation-as-dataflow-programs/) less than two years ago is growing up and moving into its [own organization on GitHub](https://github.com/tf-encrypted)!

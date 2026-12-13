@@ -33,7 +33,7 @@ The Gemfile uses the `github-pages` gem, so the local build uses the same gem ve
 
 ## Math
 
-MathJax is loaded only on pages that ask for it. Add `math: true` to a post's front matter, then write TeX between `$$ ... $$` (inline or as its own paragraph) or `$ ... $` (inline).
+MathJax is loaded only on pages that ask for it. Add `mathjax: true` to a post's front matter, then write TeX between `$$ ... $$` (inline or as its own paragraph) or `$ ... $` (inline).
 
 ### Rendering
 

@@ -4,7 +4,7 @@ title:      "Paillier Encryption, Part 1"
 subtitle:   "Basics of a Homomorphic Encryption Scheme"
 date:       2019-04-15 12:00:00
 author:     "Morten Dahl"
-math:       true
+mathjax:    true
 handwritten: true
 math_macros:
   x: '\class{math-green}{x}'

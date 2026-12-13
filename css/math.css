@@ -1,5 +1,5 @@
 /*
- * Styles for math, on pages with `math: true` or `handwritten: true` (see _includes/head.html).
+ * Styles for math, on pages with `mathjax: true` or `handwritten: true` (see _includes/head.html).
  *
  * Rules for all math go here. Rules only for handwritten figures go in css/handwritten-math.css, which
  * is loaded only on posts with handwritten figures, and not at all with `handwritten_mathjax: false`.

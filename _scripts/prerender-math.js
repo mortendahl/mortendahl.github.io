@@ -3,7 +3,7 @@
 //
 // usage: node _scripts/prerender-math.js [site dir, default _site]
 //
-// Only pages that include _includes/mathjax.html (posts with `math: true`) are touched. Their
+// Only pages that include _includes/mathjax.html (posts with `mathjax: true`) are touched. Their
 // settings are read from the page's #mathjax-config block, the same settings MathJax uses in the
 // browser during `make serve`. The math is rendered as HTML and CSS (MathJax's CHTML output, with
 // its fonts self-hosted in js/mathjax/), with hidden MathML for screen readers, and the config block

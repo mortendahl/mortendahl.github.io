@@ -5,7 +5,7 @@ subtitle:   "Fully Decentralized for Stable Parties"
 date:       2019-01-02 12:00:00
 author:     "Morten Dahl"
 handwritten: true
-math:       true
+mathjax:    true
 math_macros:
   # helpers: \vect{color}{label}{entries} is a labeled column vector, \arr{color} a colored arrow,
   # \wt{3} a weight, \w the weight vector, \ws{...} a matrix with one colored column per party

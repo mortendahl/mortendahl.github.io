@@ -6,18 +6,20 @@
  * math off (`handwritten_mathjax: false`); without this file, figures are plain MathJax display math.
  * Rules for all math, such as the colors, go in css/math.css instead.
  *
- * Sizes in em are relative to the figure, which js/handwritten-math.js draws 1.1 times the text size
- * (FIGURE_SIZE) and scales to the handwriting font (X_HEIGHT): set its size there, not here.
+ * js/handwritten-math.js sets how large figures are drawn (FIGURE_SIZE, ONE_LINE_FIGURE_SIZE): set
+ * their size there, not here. Sizes in em below are relative to the figure's box, which those don't
+ * change, so the spacing is the same for every figure.
  */
 
 /* the figure */
 mjx-container[jax="CHTML"][display="true"]:has(> mjx-math.hw) {
     width: max-content;
     max-width: 100%;
-    margin: 0.74em auto;
-    /* room for superscripts, subscripts and the handwriting font's long descenders, which reach below
-       MathJax's estimate: the horizontal scroll box clips anything outside it */
-    padding: 0.47em 0 0.63em;
+    /* the same as paragraphs, so a figure has the same space around it whatever is next to it */
+    margin: 30px auto;
+    /* room for the handwriting font's long descenders, which reach below MathJax's box: the horizontal
+       scroll box clips anything outside it. Nothing reaches above the box, which already has room. */
+    padding: 0.02em 0 0.45em;
     overflow-x: auto;
     font-family: 'Indie Flower', cursive;
     letter-spacing: 0.05em;

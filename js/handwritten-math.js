@@ -31,8 +31,10 @@
   // more room between the rows of derivations (\begin{aligned}) than MathJax's default, like the drawings
   var DERIVATION_ROW_SPACING = '0.9em';
 
-  // Figures are drawn a little larger than the text around them, like the drawings.
+  // Figures are drawn a little larger than the text around them, like the drawings, and one-line
+  // figures (no derivation, matrix or vector) larger still, so that a lone equation stands out.
   var FIGURE_SIZE = 1.1;
+  var ONE_LINE_FIGURE_SIZE = 1.5;
 
   var FIGURE_CLASS = 'hw';
   var OPT_OUT_CLASS = 'no-handwritten';
@@ -64,7 +66,9 @@
     if (!isFigure(args.math, data.root)) return;
     var classes = data.root.attributes.getExplicit('class');
     data.root.attributes.set('class', classes ? classes + ' ' + FIGURE_CLASS : FIGURE_CLASS);
-    data.root.attributes.set('mathsize', (FIGURE_SIZE * 100) + '%');
+    var oneLine = true;
+    data.root.walkTree(function (node) { if (node.isKind('mtable')) oneLine = false; });
+    data.root.attributes.set('mathsize', ((oneLine ? ONE_LINE_FIGURE_SIZE : FIGURE_SIZE) * 100) + '%');
     var tokens = [];
     data.root.walkTree(function (node) {
       // spacing set here, unlike in CSS, is accounted for by MathJax when it sizes brackets;

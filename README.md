@@ -76,7 +76,7 @@ $$
 
 To show one equation as plain MathJax instead, wrap it in `\class{no-handwritten}{...}`. No post needs this at the moment.
 
-MathJax lays it out, and `js/handwritten-math.js` draws every symbol in the handwriting font instead of MathJax's fonts, with two exceptions: brackets that grow with their contents (matrices, `\left[ ... \right]`) and arrows stay in MathJax's style, since they have to stretch. Exponents stack over subscripts as in typeset math ($$r_1^n$$). Put a note such as "where t = r · s" in `\class{hw-note}{...}` to make it smaller. See Paillier part 1 for derivations.
+MathJax lays it out, and `js/handwritten-math.js` draws every symbol in the handwriting font instead of MathJax's fonts, with two exceptions: brackets that grow with their contents (matrices, `\left[ ... \right]`) and arrows stay in MathJax's style, since they have to stretch. Exponents stack over subscripts as in typeset math ($$r_1^n$$). A one-line figure, with no derivation, matrix or vector, is drawn larger than the others so that it stands out (`ONE_LINE_FIGURE_SIZE`). Put a note such as "where t = r · s" in `\class{hw-note}{...}` to make it smaller. See Paillier part 1 for derivations.
 
 When a post shows the same values in many figures, define each once as a macro and build the figures from those. Secure Aggregation part 1 does this for its example: `\vect{blue}{s_{01}}{644\\280}` is a labeled blue vector, defined once as `\sab`, so a figure reads `\xa \arr{blue} \saa , \sab , \sac`. See its front matter for the helpers (labeled vectors, colored arrows, weights, bracketed columns).
 

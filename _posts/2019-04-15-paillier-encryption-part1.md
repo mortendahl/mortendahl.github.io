@@ -336,7 +336,7 @@ $$
 \begin{aligned}
 \mathsf{enc}(\x, \r) \cdot \s^{\n} &= (\g^{\x} \cdot \r^{\n}) \cdot \s^{\n} \\
 &= \g^{\x} \cdot (\r \cdot \s)^{\n} \\
-&= \g^{\x} \cdot \t^{\n} \quad = \mathsf{enc}(\x, \t) \\
+&= \g^{\x} \cdot \t^{\n} \quad \quad = \mathsf{enc}(\x, \t) \\
 & \qquad \class{hw-note}{\text{where } \t = \r \cdot \s}
 \end{aligned}
 $$

@@ -6,7 +6,7 @@ date:       2019-04-15 12:00:00
 author:     "Morten Dahl"
 mathjax:    true
 handwritten: true
-math_macros:
+mathjax_macros:
   x: '\class{math-green}{x}'
   xa: '\class{math-green}{x}_{\class{math-green}{1}}'
   xb: '\class{math-brown}{x}_{\class{math-brown}{2}}'

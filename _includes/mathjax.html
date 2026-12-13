@@ -15,7 +15,7 @@ is plain MathJax, configured with its documented options only.
 {% assign handwritten = false %}
 {% if page.handwritten %}{% unless site.handwritten_mathjax == false %}{% assign handwritten = true %}{% endunless %}{% endif %}
 <script type="application/json" id="mathjax-config">
-    {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]]{% if page.math_macros %}, "macros": {{ page.math_macros | jsonify }}{% endif %}},
+    {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]]{% if page.mathjax_macros %}, "macros": {{ page.mathjax_macros | jsonify }}{% endif %}},
      "chtml": {"fontURL": "{{ "/js/mathjax/fonts/mathjax-newcm-font/chtml/woff2" | prepend: site.baseurl }}", "linebreaks": {"inline": false}{% if handwritten %}, "mtextInheritFont": true{% endif %}},
      "handwritten": {{ handwritten }}}
 </script>

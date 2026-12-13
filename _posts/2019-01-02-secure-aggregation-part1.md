@@ -38,9 +38,6 @@ mathjax_macros:
   'y': '\vect{purple}{y}{123\\246}'
 header-img: "assets/sda/constellation.png"
 description: "In this series of blog posts we go through how modern cryptography can be used to perform secure aggregation for private analytics and federated learning. As we will see, the right approach depends on the concrete scenario, and in this first part we start with the simpler case consisting of a network of stable parties."
-# The feed shows only the description of this post: feed readers can't render its math.
-feed:
-  excerpt_only: true
 ---
 
 <style>

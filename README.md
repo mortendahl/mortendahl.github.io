@@ -44,12 +44,7 @@ Math is rendered in one of two ways, both using MathJax 4.1.3's CHTML output (HT
 
 The settings (TeX delimiters, a post's `mathjax_macros`, where MathJax's fonts are, and whether the page has handwritten math) are written once into each math page by `_includes/mathjax.html`, and both ways read them from there. On posts with `handwritten: true`, both also draw display math as handwritten figures (see "Handwritten figures"); everything else is plain MathJax.
 
-The RSS feed (`feed.xml`) isn't rendered, and feed readers don't run MathJax, so a math post would show raw TeX there. Instead, the feed shows only the post's `description` (the summary every post has in its front matter, which the front page also shows), with a link to the post. Add this to the front matter of math posts:
-
-```yaml
-feed:
-  excerpt_only: true
-```
+The RSS feed (`feed.xml`) isn't rendered, and feed readers don't run MathJax, so math would show as raw TeX there. Instead, the feed shows only each post's `description` (the summary every post has in its front matter, which the front page also shows), with a link to the post. This is set for the whole site in `_config.yml` (`feed: excerpt_only: true`), so new posts need nothing extra.
 
 A post can define its own TeX macros under `mathjax_macros` in its front matter, written without the leading backslash and in single quotes so YAML keeps the backslashes, e.g. `x: '\class{math-green}{x}'` lets the post write `\x` for a green x. A macro with arguments is a list of the definition and the number of arguments, e.g. `arr: ['\mathrel{\class{math-#1}{\longmapsto}}', 1]` lets the post write `\arr{blue}` for a blue arrow. See the Paillier part 1 and Secure Aggregation part 1 posts for examples.
 

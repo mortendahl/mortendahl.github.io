@@ -30,6 +30,11 @@ exclude:
 
 plugins: [jekyll-paginate, jekyll-feed]
 
+# The feed shows only each post's description, with a link to the post: feed readers
+# don't run MathJax, so math would show as raw TeX.
+feed:
+  excerpt_only: true
+
 gist:
   noscript: false
 kramdown:

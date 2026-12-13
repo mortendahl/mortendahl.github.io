@@ -22,7 +22,9 @@ mjx-container[jax="CHTML"][display="true"]:has(> mjx-math.hw) {
     font-family: 'Indie Flower', cursive;
     letter-spacing: 0.05em;
     word-spacing: 0.05em;
-    line-height: 1.6;
+    /* MathJax places every symbol itself. A line height here would only add an empty text line around
+       the figure's baseline, which sits near the bottom of a one-line figure and pushes it up. */
+    line-height: 0;
     color: #8c8c8c;
     -webkit-text-stroke: 0.03em currentColor;
     white-space: nowrap;

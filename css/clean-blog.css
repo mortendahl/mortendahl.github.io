@@ -41,6 +41,9 @@ code {
 .math-purple {
   color: #A400C7;
 }
+mjx-container[jax="CHTML"]:not([display="true"]) {
+  line-height: 0;
+}
 h1,
 h2,
 h3,

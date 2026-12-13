@@ -39,6 +39,12 @@ code {
 .math-orange { color: #C87E00; }
 .math-purple { color: #A400C7; }
 
+// Keep inline math from making a line taller than the text needs, as MathJax 3 did by default: MathJax 4
+// gives it the paragraph's line height at its own, larger font size. Math that is taller than the text,
+// such as a fraction, still gets room. This assumes MathJax doesn't break lines inside inline math, which
+// _includes/mathjax.html turns off; check this rule again if that changes.
+mjx-container[jax="CHTML"]:not([display="true"]) { line-height: 0; }
+
 h1,
 h2,
 h3,

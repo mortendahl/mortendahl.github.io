@@ -18,7 +18,7 @@ serve-drafts:
 .PHONY: build
 build:
 	@command -v node >/dev/null || { echo "make build needs Node.js (node) to render the math"; exit 1; }
-	@test -d node_modules/mathjax-full || { echo "make build needs the Node packages: run make install (which needs npm)"; exit 1; }
+	@test -d node_modules/@mathjax/src || { echo "make build needs the Node packages: run make install (which needs npm)"; exit 1; }
 	JEKYLL_ENV=production bundle exec jekyll build --config _config.yml,_config.prerender.yml
 	node _scripts/prerender-math.js _site
 

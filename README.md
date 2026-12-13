@@ -37,7 +37,7 @@ MathJax is loaded only on pages that ask for it. Add `math: true` to a post's fr
 
 ### Rendering
 
-Math is rendered in one of two ways, both using MathJax 3.2.2's CHTML output (HTML and CSS, with MathJax's own web fonts) and the same settings:
+Math is rendered in one of two ways, both using MathJax 4.1.3's CHTML output (HTML and CSS, with MathJax's own web fonts) and the same settings:
 
 - `make serve` (development): MathJax renders the math in the browser, so changes show up as soon as you save. GitHub Pages' own build also works this way.
 - `make build` and `make preview` (production): Jekyll builds with `_config.prerender.yml` added, which leaves out the MathJax script, then `_scripts/prerender-math.js` renders the math into each page, with hidden MathML for screen readers. Readers don't load or run MathJax, only its fonts, and math shows even with JavaScript off. A TeX error, including an undefined macro, fails the build instead of showing up in red on the page.
@@ -92,7 +92,7 @@ To fall back to plain MathJax, set `handwritten_mathjax: false` in `_config.yml`
 
 This works because the handwriting is a separate layer on top of standard TeX. To keep it that way, write figures in standard TeX with `\class{...}` for colors, as now; the only handwriting-specific markup is `\class{hw-note}{...}`, which in plain MathJax just shows at normal size.
 
-Turn it off if a MathJax upgrade breaks the handwritten figures (see "Pinned MathJax version"). Plain MathJax is configured with documented options only, so for a newer 3.x version it keeps working as is. MathJax 4 is a bigger change even without handwriting: it packages its fonts differently, so the self-hosted files in `js/mathjax/` and the font location in `_includes/mathjax.html` need updating, and its Node package (`@mathjax/src` instead of `mathjax-full`) may need changes to `_scripts/prerender-math.js`.
+Turn it off if a MathJax upgrade breaks the handwritten figures (see "Pinned MathJax version"). Plain MathJax is configured with documented options only, so for a newer 4.x version it should keep working as is.
 
 ### Code or math?
 
@@ -111,20 +111,29 @@ The difference between the two forms is visible on its own: in code you call `en
 
 ### Self-hosting
 
-MathJax is self-hosted in `js/mathjax/` (version in `js/mathjax/VERSION`): the browser script `tex-chtml-full.js`, which includes all TeX extensions, and its fonts in `js/mathjax/output/chtml/fonts/woff-v2/`, where the script expects them. The handwriting font is self-hosted too, so math pages don't depend on any external service.
+MathJax is self-hosted in `js/mathjax/` (version in `js/mathjax/VERSION`), with only the parts the site uses:
+
+- `startup.js`, which the page loads, and `core.js`;
+- TeX input (`input/tex.js`), with all TeX extensions in `input/tex/extensions/`, which MathJax loads when a post first uses one;
+- HTML output (`output/chtml.js`), and hidden MathML for screen readers (`a11y/assistive-mml.js`);
+- the New Computer Modern math font in `fonts/mathjax-newcm-font/`.
+
+`_includes/mathjax.html` loads these by name instead of MathJax's all-in-one `tex-chtml.js`, which also has a menu and speech and braille output. The build doesn't use those, and they also change the layout, so the browser would render differently from the build. A page downloads only the fonts it uses.
+
+The handwriting font is self-hosted too, so math pages don't depend on any external service.
 
 ### Pinned MathJax version
 
-MathJax is pinned to 3.2.2, and must be the same version in both places:
+MathJax is pinned to 4.1.3, and must be the same version in both places:
 
-- `js/mathjax/`: the browser script and its fonts, used by `make serve` (the version is in `js/mathjax/VERSION`);
-- `mathjax-full` in `package.json`: an exact version, with no `^`, used by `make build`.
+- `js/mathjax/`: the browser files and fonts, used by `make serve` (the version is in `js/mathjax/VERSION`);
+- `package.json`: `@mathjax/src` and `@mathjax/mathjax-newcm-font`, used by `make build`, and `mathjax`, the browser files that `js/mathjax/` is copied from. All three at the same exact version, with no `^`.
 
-The handwritten figures rely on MathJax internals that a new version may change. `js/handwritten-math.js` adds a TeX post-filter that rewrites the parsed formula, and overrides the font metrics MathJax measured. `_scripts/prerender-math.js` and `_includes/mathjax.html` remove text and table widths MathJax wrote into the page. So treat an upgrade, in particular to MathJax 4, as a small project rather than a file copy:
+The handwritten figures rely on MathJax internals that a new version may change. `js/handwritten-math.js` adds a TeX post-filter that rewrites the parsed formula, and overrides the font metrics MathJax measured. `_scripts/prerender-math.js` and `_includes/mathjax.html` remove text and table widths MathJax wrote into the page. A stylesheet rule also depends on MathJax: `less/clean-blog.less` keeps inline math from making lines taller, which only works while MathJax doesn't break lines inside inline math. So treat an upgrade as a small project rather than a file copy:
 
-1. Copy `tex-chtml-full.js` and `output/chtml/fonts/woff-v2/` from the `es5` folder of the `mathjax-full` npm package at the new version into `js/mathjax/`, and update `js/mathjax/VERSION` and `package.json`.
+1. Update the three versions in `package.json` and run `npm install`. Replace the files in `js/mathjax/` with the same files from `node_modules/mathjax/` (and `LICENSE`), and `js/mathjax/fonts/mathjax-newcm-font/` with `chtml.js`, `chtml/dynamic/` and `chtml/woff2/` from `node_modules/@mathjax/mathjax-newcm-font/`. Update `js/mathjax/VERSION`.
 2. Run `make build`: it fails on TeX errors, including errors from the filter.
-3. Look at the handwritten figures in Paillier part 1 and Secure Aggregation part 1 with both `make serve` and `make preview`: text in the handwriting font, brackets that cover their contents, and the same result in both.
+3. Look at Paillier part 1 and Secure Aggregation part 1 with both `make serve` and `make preview`: even line spacing in paragraphs with inline math, text in the handwriting font in figures, brackets that cover their contents, and the same result in both.
 
 If the handwritten figures don't work with the new version and fixing them can wait, set `handwritten_mathjax: false` (see "Turning off handwritten math") and upgrade anyway.
 

@@ -16,19 +16,31 @@
 
 const fs = require('fs');
 const path = require('path');
-const { mathjax } = require('mathjax-full/js/mathjax.js');
-const { TeX } = require('mathjax-full/js/input/tex.js');
-const { AllPackages } = require('mathjax-full/js/input/tex/AllPackages.js');
-const { CHTML } = require('mathjax-full/js/output/chtml.js');
-const { liteAdaptor } = require('mathjax-full/js/adaptors/liteAdaptor.js');
-const { RegisterHTMLHandler } = require('mathjax-full/js/handlers/html.js');
-const { AssistiveMmlHandler } = require('mathjax-full/js/a11y/assistive-mml.js');
-require('mathjax-full/js/util/entities/all.js'); // HTML entities, so parsing pages needs no async loading
+const SRC = path.dirname(require.resolve('@mathjax/src/cjs/mathjax.js'));
+const { mathjax } = require(`${SRC}/mathjax.js`);
+const { TeX } = require(`${SRC}/input/tex.js`);
+const { CHTML } = require(`${SRC}/output/chtml.js`);
+const { liteAdaptor } = require(`${SRC}/adaptors/liteAdaptor.js`);
+const { RegisterHTMLHandler } = require(`${SRC}/handlers/html.js`);
+const { AssistiveMmlHandler } = require(`${SRC}/a11y/assistive-mml.js`);
+const { MathJaxNewcmFont } = require('@mathjax/mathjax-newcm-font/cjs/chtml.js');
+require(`${SRC}/util/entities/all.js`); // HTML entities, so parsing pages needs no async loading
+require(`${SRC}/util/asyncLoad/node.js`); // the font loads the data for some characters on demand
 
 const CONFIG_BLOCK = /<script type="application\/json" id="mathjax-config">([\s\S]*?)<\/script>\s*/;
 
-// Unlike in the browser, an undefined macro or a TeX error must fail the build, not render in red.
-const PACKAGES = AllPackages.filter(name => name !== 'noerrors' && name !== 'noundefined');
+// The TeX packages the browser has (see _includes/mathjax.html): MathJax's defaults, and the extensions it
+// loads when a post first uses one of their macros. Unlike in the browser, an undefined macro or a TeX error
+// must fail the build, not render in red, so noundefined is left out (and require and autoload, which only
+// load the others).
+const DEFAULT_PACKAGES = ['base', 'ams', 'newcommand', 'textmacros', 'configmacros'];
+const { AutoloadConfiguration } = require(`${SRC}/input/tex/autoload/AutoloadConfiguration.js`);
+const PACKAGES = [...new Set([...DEFAULT_PACKAGES, ...Object.keys(AutoloadConfiguration.options.autoload)])];
+for (const name of PACKAGES) {
+  const dir = `${SRC}/input/tex/${name}`;
+  const file = fs.readdirSync(dir).find(f => f.endsWith('Configuration.js'));
+  require(`${dir}/${file}`);
+}
 
 const adaptor = liteAdaptor();
 AssistiveMmlHandler(RegisterHTMLHandler(adaptor));
@@ -41,13 +53,13 @@ function htmlFiles(dir) {
   });
 }
 
-function renderPage(html) {
+async function renderPage(html) {
   const config = JSON.parse(html.match(CONFIG_BLOCK)[1]);
   const tex = new TeX({ ...config.tex, packages: PACKAGES });
-  const chtml = new CHTML(config.chtml);
+  const chtml = new CHTML({ ...config.chtml, fontData: MathJaxNewcmFont });
   const doc = mathjax.document(html.replace(CONFIG_BLOCK, ''), { InputJax: tex, OutputJax: chtml });
-  if (config.handwritten) renderHandwritten(doc, tex, chtml);
-  else doc.render();
+  if (config.handwritten) await renderHandwritten(doc, tex, chtml);
+  else await mathjax.handleRetriesFor(() => doc.render());
 
   const errors = [];
   for (const item of doc.math) {
@@ -73,7 +85,7 @@ function renderPage(html) {
 }
 
 // Handwritten figures: the same steps as the browser does during `make serve` (see _includes/mathjax.html).
-function renderHandwritten(doc, tex, chtml) {
+async function renderHandwritten(doc, tex, chtml) {
   const handwritten = require('../js/handwritten-math.js');
   tex.postFilters.add(handwritten.filter, handwritten.priority);
 
@@ -82,7 +94,7 @@ function renderHandwritten(doc, tex, chtml) {
   // handwriting font's, as the browser does.
   doc.findMath().compile().getMetrics();
   for (const item of doc.math) handwritten.setFigureMetrics(item, adaptor, chtml);
-  doc.render();
+  await mathjax.handleRetriesFor(() => doc.render());
 
   // Node can't measure fonts, so MathJax guessed the width of text in math: drop the guess and let
   // the browser size it from the real font, as the browser does (and the minimum widths of tables, such
@@ -99,24 +111,31 @@ function renderHandwritten(doc, tex, chtml) {
   dropStyle('mjx-mtable', 'min-width');
 }
 
-const siteDir = process.argv[2] || '_site';
-let pages = 0;
-let equations = 0;
-let failed = false;
+async function main() {
+  const siteDir = process.argv[2] || '_site';
+  let pages = 0;
+  let equations = 0;
+  let failed = false;
 
-for (const file of htmlFiles(siteDir)) {
-  const html = fs.readFileSync(file, 'utf8');
-  if (!CONFIG_BLOCK.test(html)) continue;
-  const { out, count, errors } = renderPage(html);
-  for (const error of errors) console.error(`${path.relative(siteDir, file)}: ${error}`);
-  failed = failed || errors.length > 0;
-  fs.writeFileSync(file, out);
-  pages += 1;
-  equations += count;
+  for (const file of htmlFiles(siteDir)) {
+    const html = fs.readFileSync(file, 'utf8');
+    if (!CONFIG_BLOCK.test(html)) continue;
+    const { out, count, errors } = await renderPage(html);
+    for (const error of errors) console.error(`${path.relative(siteDir, file)}: ${error}`);
+    failed = failed || errors.length > 0;
+    fs.writeFileSync(file, out);
+    pages += 1;
+    equations += count;
+  }
+
+  console.log(`prerender-math: rendered ${equations} equations on ${pages} pages`);
+  if (failed) {
+    console.error('prerender-math: TeX errors found, see above');
+    process.exit(1);
+  }
 }
 
-console.log(`prerender-math: rendered ${equations} equations on ${pages} pages`);
-if (failed) {
-  console.error('prerender-math: TeX errors found, see above');
+main().catch(error => {
+  console.error(error);
   process.exit(1);
-}
+});

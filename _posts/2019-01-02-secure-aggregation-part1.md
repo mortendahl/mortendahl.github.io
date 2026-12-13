@@ -192,7 +192,7 @@ For simplicity we here assume three data owners, but the same approach works for
 
 In the first step, each data owner secret shares its input and sends a share to each of the other owners (including keeping one for itself).
 
-<div class="hw-svg" style="max-width: 400px">{% include diagrams/secagg-network.svg %}</div>
+<div class="hw-svg" style="max-width: 400px">{% include diagrams/sda/network.svg %}</div>
 
 Once all shares have been distributed, i.e. every owner has a share from every other owner, they each compute a weighted sum. These sums are in fact shares of the output, which they send to the output receiver.
 

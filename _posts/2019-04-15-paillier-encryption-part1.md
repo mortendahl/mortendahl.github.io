@@ -46,7 +46,7 @@ Paillier is a [public-key encryption scheme](https://en.wikipedia.org/wiki/Publi
 
 The encryption function $$\mathsf{enc}$$ maps a plaintext $$\x$$ and randomness $$\r$$ into a ciphertext $$c = \mathsf{enc}(\mathit{ek}, \x, \r)$$, which we often write simply as $$\mathsf{enc}(\x, \r)$$ for brevity. Having the randomness means that we end up with different ciphertexts even if we encrypt the same plaintext several times: if $$\ra$$ and $$\rb$$ are different then so are $$c_1 = \mathsf{enc}(\x, \ra)$$ and $$c_2 = \mathsf{enc}(\x, \rb)$$ despite both of them being encryptions of $$\x$$ under the same encryption key.
 
-<div style="max-width: 525px; margin: 1.2em auto;">{% include diagrams/paillier-probabilistic.svg %}</div>
+<div style="max-width: 525px; margin: 1.2em auto;">{% include diagrams/paillier/probabilistic.svg %}</div>
 
 <!-- This means that an adversary who obtains a ciphertext `c`, and even knows that there are only a few possibilities for the underlying `x`, cannot simply encrypt all plaintexts and compare the results to `c` without also taking a guess at the underlying randomness `r`. So as long as `r` has a sufficiently high [min-entropy](https://crypto.stackexchange.com/questions/63786/relation-between-entropy-and-min-entropy) from the adversary's perspective, this strategy becomes impractical. Concretely, for typical keypairs there are roughly 10<sup>600</sup> choices of `r`, meaning that every single plaintext `x` can be encrypted into roughly 10<sup>600</sup> different ciphertexts. -->
 

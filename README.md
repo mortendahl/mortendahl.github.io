@@ -84,10 +84,10 @@ Keep spacing out of CSS: MathJax sizes brackets from its own layout, so padding 
 
 ### Diagrams
 
-Diagrams that aren't equations are SVG files in `_includes/diagrams/`, put into the post inline. Handwritten diagrams, such as the network in Secure Aggregation part 1, go in a `<div class="hw-svg">`, so that they use the handwriting font and the math colors:
+Diagrams that aren't equations are SVG files in `_includes/diagrams/`, in a folder named like the post's folder in `assets/` (`paillier/`, `sda/`), put into the post inline. Handwritten diagrams, such as the network in Secure Aggregation part 1, go in a `<div class="hw-svg">`, so that they use the handwriting font and the math colors:
 
 ```html
-<div class="hw-svg" style="max-width: 400px">{% include diagrams/secagg-network.svg %}</div>
+<div class="hw-svg" style="max-width: 400px">{% include diagrams/sda/network.svg %}</div>
 ```
 
 `max-width` sets how wide the diagram is drawn; text and lines scale with it. The styles are in `css/handwritten.css`.

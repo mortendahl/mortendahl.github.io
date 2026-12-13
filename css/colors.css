@@ -4,7 +4,7 @@
  * Used in TeX as \class{math-green}{x} (usually through a post's mathjax_macros) and as class="math-green"
  * in handwritten diagrams. Same palette as the hand-drawn equation images; see "Colors" in the README for
  * what each means. Each also sets --math-color, so a diagram's line can use it as an actual color for its
- * arrowhead to pick up (see css/handwritten.css).
+ * arrowhead to pick up (see css/handwritten-svg.css).
  */
 .math-blue   { --math-color: #1749B3; color: var(--math-color); }
 .math-green  { --math-color: #519E3B; color: var(--math-color); }

@@ -5,7 +5,7 @@
  * handwriting font, while MathJax still does the layout: superscripts, subscripts, aligned "=" signs,
  * matrices and so on. Colors from \class{math-...}{...} are kept. Inline math, and display math that
  * contains \class{no-handwritten}{...}, stay in MathJax's own style. The filter marks each figure's math
- * element with class "hw", which css/handwritten-math.css styles.
+ * element with class "hw", which css/handwritten-mathjax.css styles.
  *
  * Used by the browser during `make serve` (see _includes/mathjax.html) and by
  * _scripts/prerender-math.js during `make build`, so that both render figures the same way:
@@ -14,7 +14,7 @@
  * - `setFigureMetrics` tells MathJax the handwriting font's x-height, which it scales the layout to.
  */
 (function (root) {
-  // operators get a class so css/handwritten-math.css can space them like the drawings
+  // operators get a class so css/handwritten-mathjax.css can space them like the drawings
   var OPERATOR_CLASS = {
     '=': 'hw-rel', '≡': 'hw-rel',
     '+': 'hw-bin', '−': 'hw-bin', '-': 'hw-bin', '⋅': 'hw-bin', '·': 'hw-bin',

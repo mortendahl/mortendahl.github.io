@@ -31,6 +31,7 @@
     {% if page.mathjax %}<link rel="stylesheet" href="{{ "/css/mathjax.css" | prepend: site.baseurl }}">{% endif %}
 
     {% if page.handwritten %}<link rel="stylesheet" href="{{ "/css/handwritten.css" | prepend: site.baseurl }}">
-    {% unless site.handwritten_mathjax == false %}<link rel="stylesheet" href="{{ "/css/handwritten-math.css" | prepend: site.baseurl }}">{% endunless %}{% endif %}
+    <link rel="stylesheet" href="{{ "/css/handwritten-svg.css" | prepend: site.baseurl }}">
+    {% unless site.handwritten_mathjax == false %}<link rel="stylesheet" href="{{ "/css/handwritten-mathjax.css" | prepend: site.baseurl }}">{% endunless %}{% endif %}
 
 </head>

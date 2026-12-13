@@ -1,12 +1,12 @@
 /*
  * Handwritten figures written in TeX: display math on posts with `handwritten: true`, drawn in the
- * handwriting font by js/handwritten-math.js while MathJax does the layout. The filter marks a figure's
+ * handwriting font by js/handwritten-mathjax.js while MathJax does the layout. The filter marks a figure's
  * math element with class "hw"; display math with \class{no-handwritten}{...} isn't marked.
  * Loaded on posts with `handwritten: true` (see _includes/head.html), unless _config.yml turns handwritten
  * math off (`handwritten_mathjax: false`); without this file, figures are plain MathJax display math.
  * Rules for all math go in css/mathjax.css instead, and the colors in css/colors.css.
  *
- * js/handwritten-math.js sets how large figures are drawn (FIGURE_SIZE, ONE_LINE_FIGURE_SIZE): set
+ * js/handwritten-mathjax.js sets how large figures are drawn (FIGURE_SIZE, ONE_LINE_FIGURE_SIZE): set
  * their size there, not here. Sizes in em below are relative to the figure's box, which those don't
  * change, so the spacing is the same for every figure.
  */
@@ -44,7 +44,7 @@ p + mjx-container[jax="CHTML"][display="true"]:has(> mjx-math.hw) { margin-top: 
 body { --math-text-font: 'Lora', 'Times New Roman', serif; }
 mjx-container[jax="CHTML"] mjx-utext { font-family: var(--math-text-font) !important; }
 
-/* MathJax does the layout and js/handwritten-math.js turns every symbol into handwritten text,
+/* MathJax does the layout and js/handwritten-mathjax.js turns every symbol into handwritten text,
    with these classes on operators */
 .hw mjx-utext { letter-spacing: 0.05em; }
 .hw .hw-rel { margin: 0 0.5em; }

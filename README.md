@@ -63,7 +63,7 @@ Color only what helps the explanation, and give a symbol the same color everywhe
 
 ### Handwritten figures
 
-On a post with `handwritten: true` in its front matter, derivations and all other display math (math shown on its own line) are drawn as handwritten figures, in the Indie Flower font and styled like the original drawings. Math inside sentences stays plain MathJax. That loads the handwriting font and the styles for diagrams (`css/handwritten.css`) and, unless handwritten math is turned off (see below), the styles and code that draw math in the handwriting font (`css/handwritten-math.css` and `js/handwritten-math.js`). The font is self-hosted in `assets/fonts/indie-flower/` (SIL Open Font License).
+On a post with `handwritten: true` in its front matter, derivations and all other display math (math shown on its own line) are drawn as handwritten figures, in the Indie Flower font and styled like the original drawings. Math inside sentences stays plain MathJax. That loads the handwriting font (`css/handwritten.css`), the styles for diagrams (`css/handwritten-svg.css`) and, unless handwritten math is turned off (see below), the styles and code that draw math in the handwriting font (`css/handwritten-mathjax.css` and `js/handwritten-mathjax.js`). The font is self-hosted in `assets/fonts/indie-flower/` (SIL Open Font License).
 
 Write an equation, derivation, vector or matrix in TeX as display math, in `$$ ... $$` on lines of its own with a blank line before and after, using the post's color macros like the rest of its math:
 
@@ -78,7 +78,7 @@ $$
 
 To show one equation as plain MathJax instead, wrap it in `\class{no-handwritten}{...}`. No post needs this at the moment.
 
-MathJax lays it out, and `js/handwritten-math.js` draws every symbol in the handwriting font instead of MathJax's fonts, with two exceptions: brackets that grow with their contents (matrices, `\left[ ... \right]`) and arrows stay in MathJax's style, since they have to stretch. Exponents stack over subscripts as in typeset math ($$r_1^n$$). A one-line figure, with no derivation, matrix or vector, is drawn larger than the others so that it stands out (`ONE_LINE_FIGURE_SIZE`). Put a note such as "where t = r · s" in `\class{hw-note}{...}` to make it smaller. See Paillier part 1 for derivations.
+MathJax lays it out, and `js/handwritten-mathjax.js` draws every symbol in the handwriting font instead of MathJax's fonts, with two exceptions: brackets that grow with their contents (matrices, `\left[ ... \right]`) and arrows stay in MathJax's style, since they have to stretch. Exponents stack over subscripts as in typeset math ($$r_1^n$$). A one-line figure, with no derivation, matrix or vector, is drawn larger than the others so that it stands out (`ONE_LINE_FIGURE_SIZE`). Put a note such as "where t = r · s" in `\class{hw-note}{...}` to make it smaller. See Paillier part 1 for derivations.
 
 When a post shows the same values in many figures, define each once as a macro and build the figures from those. Secure Aggregation part 1 does this for its example: `\vect{blue}{s_{01}}{644\\280}` is a labeled blue vector, defined once as `\sab`, so a figure reads `\xa \arr{blue} \saa , \sab , \sac`. See its front matter for the helpers (labeled vectors, colored arrows, weights, bracketed columns).
 
@@ -94,7 +94,7 @@ Diagrams that aren't equations are SVG files in `_includes/diagrams/`, in a fold
 <div class="hw-svg" style="max-width: 400px">{% include diagrams/sda/network.svg %}</div>
 ```
 
-`max-width` sets how wide the diagram is drawn; text and lines scale with it. The styles are in `css/handwritten.css`.
+`max-width` sets how wide the diagram is drawn; text and lines scale with it. The styles are in `css/handwritten-svg.css`.
 
 Other diagrams, such as the plaintexts and ciphertexts in Paillier part 1, set their fonts and colors on each element and go in a plain `<div>`.
 
@@ -149,7 +149,7 @@ MathJax is pinned to 4.1.3, and must be the same version in both places:
 - `js/mathjax/`: the browser files and fonts, used by `make serve` (the version is in `js/mathjax/VERSION`);
 - `package.json`: `@mathjax/src` and `@mathjax/mathjax-newcm-font`, used by `make build`, and `mathjax`, the browser files that `js/mathjax/` is copied from. All three at the same exact version, with no `^`.
 
-The handwritten figures rely on MathJax internals that a new version may change. `js/handwritten-math.js` adds a TeX post-filter that rewrites the parsed formula, and overrides the font metrics MathJax measured. `_scripts/prerender-math.js` and `_includes/mathjax.html` remove text and table widths MathJax wrote into the page. A stylesheet rule also depends on MathJax: `css/mathjax.css` keeps inline math from making lines taller, which only works while MathJax doesn't break lines inside inline math. So treat an upgrade as a small project rather than a file copy:
+The handwritten figures rely on MathJax internals that a new version may change. `js/handwritten-mathjax.js` adds a TeX post-filter that rewrites the parsed formula, and overrides the font metrics MathJax measured. `_scripts/prerender-math.js` and `_includes/mathjax.html` remove text and table widths MathJax wrote into the page. A stylesheet rule also depends on MathJax: `css/mathjax.css` keeps inline math from making lines taller, which only works while MathJax doesn't break lines inside inline math. So treat an upgrade as a small project rather than a file copy:
 
 1. Update the three versions in `package.json` and run `npm install`. Replace the files in `js/mathjax/` with the same files from `node_modules/mathjax/` (and `LICENSE`), and `js/mathjax/fonts/mathjax-newcm-font/` with `chtml.js`, `chtml/dynamic/` and `chtml/woff2/` from `node_modules/@mathjax/mathjax-newcm-font/`. Update `js/mathjax/VERSION`.
 2. Run `make build`: it fails on TeX errors, including errors from the filter.

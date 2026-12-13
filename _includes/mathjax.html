@@ -9,7 +9,7 @@ The MathJax settings live in the JSON block below so that both ways of rendering
 Both use MathJax's CHTML output, without line breaking inside inline math (the browser and the build
 would break lines differently). On posts with handwritten figures (`handwritten: true`), unless the site
 turns it off (`handwritten_mathjax: false` in _config.yml), both also draw display math as handwritten
-figures, with js/handwritten-math.js. That's the only part that relies on MathJax internals; without it, this
+figures, with js/handwritten-mathjax.js. That's the only part that relies on MathJax internals; without it, this
 is plain MathJax, configured with its documented options only.
 {% endcomment %}
 {% assign handwritten = false %}
@@ -20,7 +20,7 @@ is plain MathJax, configured with its documented options only.
      "handwritten": {{ handwritten }}}
 </script>
 {% unless site.prerender_math %}
-{% if handwritten %}<script src="{{ "/js/handwritten-math.js" | prepend: site.baseurl }}"></script>{% endif %}
+{% if handwritten %}<script src="{{ "/js/handwritten-mathjax.js" | prepend: site.baseurl }}"></script>{% endif %}
 <script>
     (function () {
         var config = JSON.parse(document.getElementById('mathjax-config').textContent);

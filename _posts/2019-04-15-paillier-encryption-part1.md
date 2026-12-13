@@ -18,7 +18,11 @@ math_macros:
   g: '\class{math-blue}{g}'
   n: '\class{math-blue}{n}'
 header-img: "assets/paillier/autostereogram-space-shuttle.jpeg"
-summary:    "The Paillier homomorphic encryption scheme is not only interesting for allowing computation on encrypted data, it also provides an excellent illustration of modern security assumptions and a beautiful application of abstract algebra. In this first part of a series we cover the basics and the homomorphic operations it supports."
+summary:    &summary "The Paillier homomorphic encryption scheme is not only interesting for allowing computation on encrypted data, it also provides an excellent illustration of modern security assumptions and a beautiful application of abstract algebra. In this first part of a series we cover the basics and the homomorphic operations it supports."
+# The feed shows only the summary of this post: feed readers can't render its math.
+description: *summary
+feed:
+  excerpt_only: true
 ---
 
 <style>

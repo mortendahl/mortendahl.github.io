@@ -82,7 +82,22 @@ When a post shows the same values in many figures, define each once as a macro a
 
 Keep spacing out of CSS: MathJax sizes brackets from its own layout, so padding added with CSS makes contents stick out of them. Use TeX instead, such as `\\[0.6em]` for more room after a row. Derivations (`\begin{aligned}`) already get extra room between rows.
 
-Diagrams that aren't equations, such as networks, are drawn as inline SVG (`<div class="hw-svg">`). See Secure Aggregation part 1.
+### Diagrams
+
+Diagrams that aren't equations, such as networks, are SVG files in `_includes/diagrams/`, put into the post inline so that they use the handwriting font and the math colors:
+
+```html
+<div class="hw-svg" style="max-width: 400px">{% include diagrams/secagg-network.svg %}</div>
+```
+
+`max-width` sets how wide the diagram is drawn; text and lines scale with it. The styles are in `css/handwritten.css`.
+
+The files can be edited by hand or in [Inkscape](https://inkscape.org/). Inkscape doesn't load the site's styles, so it shows the diagram in black and in another font, and labels may look a little off; check the result with `make serve`. When editing:
+
+- Color an element with its class (`class="line math-blue"`, `class="math-green"`), in Inkscape's XML editor (Edit > XML Editor). Don't use Inkscape's color picker: it writes a fixed color that overrides the class.
+- Give a line the class `line` and the arrowhead `marker-end="url(#secagg-arrow)"`. There's one arrowhead per diagram, and it takes the color of its line.
+- Save with File > Save As, as "Plain SVG". Inkscape's own format adds markup the site doesn't need.
+- Keep the file free of blank lines: the post's Markdown would end the diagram at the first one.
 
 Figures are centered and scroll sideways on their own when they're wider than the column, such as on phones; the page itself doesn't.
 

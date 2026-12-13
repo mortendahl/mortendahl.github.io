@@ -8,8 +8,8 @@ The MathJax settings live in the JSON block below so that both ways of rendering
 
 Both use MathJax's CHTML output, without line breaking inside inline math (the browser and the build
 would break lines differently). On posts with handwritten figures (`handwritten: true`), unless the site
-turns it off (`handwritten_mathjax: false` in _config.yml), both also draw math in figures in the handwriting
-font, with js/handwritten-math.js. That's the only part that relies on MathJax internals; without it, this
+turns it off (`handwritten_mathjax: false` in _config.yml), both also draw display math as handwritten
+figures, with js/handwritten-math.js. That's the only part that relies on MathJax internals; without it, this
 is plain MathJax, configured with its documented options only.
 {% endcomment %}
 {% assign handwritten = false %}
@@ -37,7 +37,7 @@ is plain MathJax, configured with its documented options only.
         if (!config.handwritten) return;
 
         // Handwritten figures: the same steps as _scripts/prerender-math.js does at build time.
-        var setFigureMetrics = function (math, doc) { HandwrittenMath.setFigureMetrics(math, doc.adaptor, doc.outputJax); };
+        var setFigureMetrics = function (math, doc) { HandwrittenMath.setFigureMetrics(math, doc.outputJax); };
         MathJax.startup = {
             ready: function () {
                 MathJax.startup.defaultReady();

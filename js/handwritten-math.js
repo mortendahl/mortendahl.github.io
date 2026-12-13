@@ -1,9 +1,11 @@
 /*
  * Handwritten figures written in TeX.
  *
- * Inside an element with class "hw" (see css/handwritten.css), the math is drawn in the surrounding
+ * On posts with handwritten figures (`handwritten: true`), display math is a figure: it's drawn in the
  * handwriting font, while MathJax still does the layout: superscripts, subscripts, aligned "=" signs,
- * matrices and so on. Colors from \class{math-...}{...} are kept.
+ * matrices and so on. Colors from \class{math-...}{...} are kept. Inline math, and display math that
+ * contains \class{no-handwritten}{...}, stay in MathJax's own style. The filter marks each figure's math
+ * element with class "hw", which css/handwritten-math.css styles.
  *
  * Used by the browser during `make serve` (see _includes/mathjax.html) and by
  * _scripts/prerender-math.js during `make build`, so that both render figures the same way:
@@ -12,7 +14,7 @@
  * - `setFigureMetrics` tells MathJax the handwriting font's x-height, which it scales the layout to.
  */
 (function (root) {
-  // operators get a class so css/handwritten.css can space them like the drawings
+  // operators get a class so css/handwritten-math.css can space them like the drawings
   var OPERATOR_CLASS = {
     '=': 'hw-rel', '≡': 'hw-rel',
     '+': 'hw-bin', '−': 'hw-bin', '-': 'hw-bin', '⋅': 'hw-bin', '·': 'hw-bin',
@@ -29,14 +31,23 @@
   // more room between the rows of derivations (\begin{aligned}) than MathJax's default, like the drawings
   var DERIVATION_ROW_SPACING = '0.9em';
 
-  function inFigure(node, adaptor) {
-    for (var n = node; n; n = adaptor.parent(n)) {
-      // only elements have classes: skip text and comment nodes ("#text", "#comment") and the
-      // document itself (its kind is "" in the browser)
-      var kind = adaptor.kind(n);
-      if (kind && kind.charAt(0) !== '#' && adaptor.hasClass(n, 'hw')) return true;
-    }
-    return false;
+  // Figures are drawn a little larger than the text around them, like the drawings.
+  var FIGURE_SIZE = 1.1;
+
+  var FIGURE_CLASS = 'hw';
+  var OPT_OUT_CLASS = 'no-handwritten';
+
+  function hasClass(node, name) {
+    var classes = node.attributes && node.attributes.getExplicit('class');
+    return typeof classes === 'string' && classes.split(/\s+/).indexOf(name) >= 0;
+  }
+
+  // Display math is a figure, unless \class{no-handwritten}{...} appears anywhere in it.
+  function isFigure(math, root) {
+    if (!math.display || !root) return false;
+    var optedOut = false;
+    root.walkTree(function (node) { if (hasClass(node, OPT_OUT_CLASS)) optedOut = true; });
+    return !optedOut;
   }
 
   // Brackets that grow with their contents (\left[, matrices) and arrows are drawn by MathJax, which
@@ -49,8 +60,11 @@
   }
 
   function filter(args) {
-    var math = args.math, data = args.data, adaptor = args.document.adaptor;
-    if (!math.start || !math.start.node || !inFigure(math.start.node, adaptor)) return;
+    var data = args.data;
+    if (!isFigure(args.math, data.root)) return;
+    var classes = data.root.attributes.getExplicit('class');
+    data.root.attributes.set('class', classes ? classes + ' ' + FIGURE_CLASS : FIGURE_CLASS);
+    data.root.attributes.set('mathsize', (FIGURE_SIZE * 100) + '%');
     var tokens = [];
     data.root.walkTree(function (node) {
       // spacing set here, unlike in CSS, is accounted for by MathJax when it sizes brackets;
@@ -76,12 +90,14 @@
     });
   }
 
-  // For math in a figure, use the handwriting font's x-height instead of the one MathJax measured or,
-  // at build time, assumed. Call after MathJax has computed the metrics and before it typesets.
-  function setFigureMetrics(item, adaptor, outputJax) {
-    if (!item.start || !item.start.node || !inFigure(item.start.node, adaptor)) return;
+  // For a figure, use the handwriting font's x-height instead of the one MathJax measured or, at build
+  // time, assumed, so that MathJax spaces the handwriting as it is drawn. (The figure's size is set
+  // with mathsize in the filter above.) Call after MathJax has computed the metrics and before it
+  // typesets.
+  function setFigureMetrics(item, outputJax) {
+    if (!isFigure(item, item.root)) return;
     var m = item.metrics;
-    item.setMetrics(m.em, m.em * X_HEIGHT, m.containerWidth, m.lineWidth, X_HEIGHT / outputJax.font.params.x_height);
+    item.setMetrics(m.em, m.em * X_HEIGHT, m.containerWidth, X_HEIGHT / outputJax.font.params.x_height);
   }
 
   var api = {

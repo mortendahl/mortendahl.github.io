@@ -42,13 +42,13 @@ Math is rendered in one of two ways, both using MathJax 4.1.3's CHTML output (HT
 - `make serve` (development): MathJax renders the math in the browser, so changes show up as soon as you save. GitHub Pages' own build also works this way.
 - `make build` and `make preview` (production): Jekyll builds with `_config.prerender.yml` added, which leaves out the MathJax script, then `_scripts/prerender-math.js` renders the math into each page, with hidden MathML for screen readers. Readers don't load or run MathJax, only its fonts, and math shows even with JavaScript off. A TeX error, including an undefined macro, fails the build instead of showing up in red on the page.
 
-The settings (TeX delimiters, a post's `math_macros`, where MathJax's fonts are, and whether the page has handwritten math) are written once into each math page by `_includes/mathjax.html`, and both ways read them from there. On posts with handwritten figures, both also draw the math in those figures in the handwriting font (see "Handwritten figures"); everything else is plain MathJax. The RSS feed is not rendered and still contains the raw TeX.
+The settings (TeX delimiters, a post's `math_macros`, where MathJax's fonts are, and whether the page has handwritten math) are written once into each math page by `_includes/mathjax.html`, and both ways read them from there. On posts with `handwritten: true`, both also draw display math as handwritten figures (see "Handwritten figures"); everything else is plain MathJax. The RSS feed is not rendered and still contains the raw TeX.
 
 A post can define its own TeX macros under `math_macros` in its front matter, written without the leading backslash and in single quotes so YAML keeps the backslashes, e.g. `x: '\class{math-green}{x}'` lets the post write `\x` for a green x. A macro with arguments is a list of the definition and the number of arguments, e.g. `arr: ['\mathrel{\class{math-#1}{\longmapsto}}', 1]` lets the post write `\arr{blue}` for a blue arrow. See the Paillier part 1 and Secure Aggregation part 1 posts for examples.
 
 ### Colors
 
-Math is colored with CSS classes, `\class{math-blue}{...}` in TeX and `class="math-blue"` in handwritten figures, so the shades are defined once in `css/math.css` and are the same in every post and figure. They're the colors of the original hand-drawn equation images, slightly darkened, and are used by role:
+Math is colored with CSS classes, `\class{math-blue}{...}` in TeX and `class="math-blue"` in handwritten SVG diagrams, so the shades are defined once in `css/math.css` and are the same in every post and figure. They're the colors of the original hand-drawn equation images, slightly darkened, and are used by role:
 
 - `math-blue`: fixed public parameters, such as the modulus and generator ($$n$$ and $$g$$ in Paillier).
 - `math-green` and `math-brown`: a first and a second value that the explanation keeps apart, such as plaintexts $$x_1$$ and $$x_2$$.
@@ -61,20 +61,20 @@ Color only what helps the explanation, and give a symbol the same color everywhe
 
 ### Handwritten figures
 
-Derivations and other math shown on its own line are drawn as handwritten figures, in the Indie Flower font and styled like the original drawings. Add `handwritten: true` to the post's front matter. That loads the handwriting font and the styles for diagrams (`css/handwritten.css`) and, unless handwritten math is turned off (see below), the styles and code that draw math in the handwriting font (`css/handwritten-math.css` and `js/handwritten-math.js`). The font is self-hosted in `assets/fonts/indie-flower/` (SIL Open Font License).
+On a post with `handwritten: true` in its front matter, derivations and all other display math (math shown on its own line) are drawn as handwritten figures, in the Indie Flower font and styled like the original drawings. Math inside sentences stays plain MathJax. That loads the handwriting font and the styles for diagrams (`css/handwritten.css`) and, unless handwritten math is turned off (see below), the styles and code that draw math in the handwriting font (`css/handwritten-math.css` and `js/handwritten-math.js`). The font is self-hosted in `assets/fonts/indie-flower/` (SIL Open Font License).
 
-Write an equation, derivation, vector or matrix in TeX, as display math inside a `<div class="hw">`, using the post's color macros like the rest of its math:
+Write an equation, derivation, vector or matrix in TeX as display math, in `$$ ... $$` on lines of its own with a blank line before and after, using the post's color macros like the rest of its math:
 
-```html
-<div class="hw">
-\[
+```tex
+$$
 \begin{aligned}
 \mathsf{enc}(\xa, \r) \cdot \g^{\xb} &= (\g^{\xa} \cdot \r^{\n}) \cdot \g^{\xb} \\
 &= \g^{\xa + \xb} \cdot \r^{\n} \quad = \mathsf{enc}(\xa + \xb, \r)
 \end{aligned}
-\]
-</div>
+$$
 ```
+
+To show one equation as plain MathJax instead, wrap it in `\class{no-handwritten}{...}`. No post needs this at the moment.
 
 MathJax lays it out, and `js/handwritten-math.js` draws every symbol in the handwriting font instead of MathJax's fonts, with two exceptions: brackets that grow with their contents (matrices, `\left[ ... \right]`) and arrows stay in MathJax's style, since they have to stretch. Exponents stack over subscripts as in typeset math ($$r_1^n$$). Put a note such as "where t = r · s" in `\class{hw-note}{...}` to make it smaller. See Paillier part 1 for derivations.
 
@@ -84,13 +84,13 @@ Keep spacing out of CSS: MathJax sizes brackets from its own layout, so padding 
 
 Diagrams that aren't equations, such as networks, are drawn as inline SVG (`<div class="hw-svg">`). See Secure Aggregation part 1.
 
-MathJax without handwriting is for math inside sentences. Don't also show a derivation as MathJax display math when a figure shows it.
+Figures are centered and scroll sideways on their own when they're wider than the column, such as on phones; the page itself doesn't.
 
 ### Turning off handwritten math
 
 To fall back to plain MathJax, set `handwritten_mathjax: false` in `_config.yml`. Figures then render as ordinary MathJax display math, from the same TeX and in the same colors, and no code that relies on MathJax internals runs, in `make serve` or `make build`. Diagrams stay handwritten SVG, and nothing in the posts needs to change.
 
-This works because the handwriting is a separate layer on top of standard TeX. To keep it that way, write figures in standard TeX with `\class{...}` for colors, as now; the only handwriting-specific markup is `\class{hw-note}{...}`, which in plain MathJax just shows at normal size.
+This works because the handwriting is a separate layer on top of standard TeX. To keep it that way, write figures in standard TeX with `\class{...}` for colors, as now; the only handwriting-specific markup is `\class{hw-note}{...}`, which in plain MathJax just shows at normal size, and `\class{no-handwritten}{...}`, which then does nothing.
 
 Turn it off if a MathJax upgrade breaks the handwritten figures (see "Pinned MathJax version"). Plain MathJax is configured with documented options only, so for a newer 4.x version it should keep working as is.
 

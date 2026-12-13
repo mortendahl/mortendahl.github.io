@@ -137,11 +137,10 @@ For instance, secret `x0` may be shared into `[s00, s01, s02]`, where `s00` is t
 
 
 
-<div class="hw">
-\[
+$$
 \xa \arr{blue} \saa , \sab , \sac
-\]
-</div>
+$$
+
 <!-- <img src="/assets/sda/share.png" style="width: 40%"/> -->
 
 We also take advantage of the fact that the scheme allows us to compute on secret values by computing on the shares, i.e. while they remain encrypted. In particular, that we can compute a weighted sum of secret values by computing a weighted sum over each corresponding set of shares.
@@ -154,44 +153,37 @@ def weighted_sum(shares, weights):
 
 For instance, say we have shared three secrets `x0`, `x1`, and `x2`:
 
-<div class="hw">
-\[
+$$
 \begin{array}{ccccccc}
 \xa & \arr{blue} & \saa & , & \sab & , & \sac \\[0.6em]
 \xb & \arr{green} & \sba & , & \sbb & , & \sbc \\[0.6em]
 \xc & \arr{orange} & \sca & , & \scb & , & \scc
 \end{array}
-\]
-</div>
+$$
 
 By computing a weighted sum over each set of shares:
 
-<div class="hw">
-\[
+$$
 \begin{array}{ccccc}
 \saa & , & \sab & , & \sac \\[0.6em]
 \sba & , & \sbb & , & \sbc \\[0.6em]
 \sca & , & \scb & , & \scc
 \end{array}
-\]
-</div>
-<div class="hw">
-\[
+$$
+
+$$
 \begin{array}{ccccc}
 \ws{465}{314}{470}{447}{679}{455} & \cdot & \w & \arr{blue} & \ta \\[0.6em]
 \ws{644}{943}{997}{280}{883}{496} & \cdot & \w & \arr{green} & \tb \\[0.6em]
 \ws{894}{755}{635}{276}{460}{250} & \cdot & \w & \arr{orange} & \tc
 \end{array}
-\]
-</div>
+$$
 
 we then end up with shares `t0`, `t1`, and `t2` of the weighted sum `(x0 * w0) + (x1 * w1) + (x2 * w2)`:
 
-<div class="hw">
-\[
+$$
 \ta + \tb + \tc \arr{purple} \y
-\]
-</div>
+$$
 
 
 For simplicity we here assume three data owners, but the same approach works for any number of owners.
@@ -259,44 +251,37 @@ We can look at a concrete execution to better see how and why this works. Here, 
 
 In the first step, each data owner shares its input vector into three random vectors, resulting in an imaginary `(3, 3, 2)` tensor `s`. For instance, sharing `x0` results in `s00`, `s01`, and `s02` where `s00 + s01 + s02 == x0` (modulus `Q`).
 
-<div class="hw">
-\[
+$$
 \begin{array}{ccccccc}
 \xa & \arr{blue} & \saa & , & \sab & , & \sac \\[0.6em]
 \xb & \arr{green} & \sba & , & \sbb & , & \sbc \\[0.6em]
 \xc & \arr{orange} & \sca & , & \scb & , & \scc
 \end{array}
-\]
-</div>
+$$
 
 In the next step, each owner then computes a weighted sum across one of the three columns, resulting in three new vectors `t0`, `t1`, and `t2`.
 
-<div class="hw">
-\[
+$$
 \begin{array}{ccccc}
 \saa & , & \sab & , & \sac \\[0.6em]
 \sba & , & \sbb & , & \sbc \\[0.6em]
 \sca & , & \scb & , & \scc
 \end{array}
-\]
-</div>
-<div class="hw">
-\[
+$$
+
+$$
 \begin{array}{ccccc}
 \ws{465}{314}{470}{447}{679}{455} & \cdot & \w & \arr{blue} & \ta \\[0.6em]
 \ws{644}{943}{997}{280}{883}{496} & \cdot & \w & \arr{green} & \tb \\[0.6em]
 \ws{894}{755}{635}{276}{460}{250} & \cdot & \w & \arr{orange} & \tc
 \end{array}
-\]
-</div>
+$$
 
 In the final step these three vectors are added together by the output receiver.
 
-<div class="hw">
-\[
+$$
 \ta + \tb + \tc \arr{purple} \y
-\]
-</div>
+$$
 
 While this protocol already offers good performance, it can also be significantly optimized if we are willing to make some assumptions about the scenario in which it is used and the reliability of the parties involved. In particular, in the following sections we shall see how communication can be reduced significantly if it is repeatedly executed by the same parties.
 
@@ -315,30 +300,25 @@ it unfortunately also has a serious problem if we were to use it across e.g. the
 
 Say our goal is to compute `y` as defined by following expression, i.e. as the weighted sum of vectors `x0`, `x1`, `x2` using weights `3`, `2`, `1` respectively:
 
-<div class="hw">
-\[
+$$
 \xa \wt{3} + \xb \wt{2} + \xc \wt{1} = \y
-\]
-</div>
+$$
 
 This can be done  by the following
 
 In the next section it will become obvious why one would do so, you could replace 
 
-<div class="hw">
-\[
+$$
 \begin{array}{ccccccc}
 \xa & = & \saa & + & \sab & + & \sac \\[0.6em]
 \xb & = & \sba & + & \sbb & + & \sbc \\[0.6em]
 \xc & = & \sca & + & \scb & + & \scc
 \end{array}
-\]
-</div>
+$$
 
 cd
 
-<div class="hw">
-\[
+$$
 \begin{array}{cc}
 \row{\saa}{\sab}{\sac} \wt{3} & \\[0.3em]
 + & \\[0.3em]
@@ -346,36 +326,29 @@ cd
 + & \\[0.3em]
 \row{\sca}{\scb}{\scc} \wt{1} &
 \end{array}
-\]
-</div>
+$$
 
 cdscd
 
-<div class="hw">
-\[
+$$
 \col{\saa}{\sba}{\sca} + \col{\sab}{\sbb}{\scb} + \col{\sac}{\sbc}{\scc} = \y
-\]
-</div>
+$$
 
 cdscds
 
-<div class="hw">
-\[
+$$
 \begin{array}{ccc}
 \col{\saa}{\sba}{\sca} & \col{\sab}{\sbb}{\scb} & \col{\sac}{\sbc}{\scc} \\[0.3em]
 \Vert & \Vert & \Vert \\[0.3em]
 \ta & \tb & \tc
 \end{array}
-\]
-</div>
+$$
 
 cdscds
 
-<div class="hw">
-\[
+$$
 \ta + \tb + \tc = \y
-\]
-</div>
+$$
 
 
 # Optimizing For Server Setting
@@ -653,8 +626,7 @@ def weighted_sum(shares, weights):
     return np.dot(shares_as_matrix, weights) % Q
 ```
 
-<div class="hw">
-\[
+$$
 \begin{array}{ccccccccc}
 \xa & \share{blue} & \saa & , & \sab & , & \sac & & \\[0.6em]
 \xb & \share{green} & \sba & , & \sbb & , & \sbc & & \\[0.6em]
@@ -662,6 +634,5 @@ def weighted_sum(shares, weights):
 & & \wsum{blue} & & \wsum{green} & & \wsum{orange} & & \\[0.6em]
 & & \ta & , & \tb & , & \tc & \reconstruct & \y
 \end{array}
-\]
-</div>
+$$
 

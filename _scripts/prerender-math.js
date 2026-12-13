@@ -10,9 +10,9 @@
 // is removed. Any TeX error fails the build.
 //
 // On pages whose settings turn on handwritten figures ("handwritten": true, see _includes/mathjax.html),
-// math in figures also goes through js/handwritten-math.js, as in the browser. That's the only part that
-// relies on MathJax internals; other pages, and all pages with `handwritten_mathjax: false` in _config.yml,
-// are rendered with plain MathJax.
+// display math is drawn as handwritten figures by js/handwritten-math.js, as in the browser. That's the
+// only part that relies on MathJax internals; other pages, and all pages with `handwritten_mathjax: false`
+// in _config.yml, are rendered with plain MathJax.
 
 const fs = require('fs');
 const path = require('path');
@@ -93,7 +93,7 @@ async function renderHandwritten(doc, tex, chtml) {
   // half the font size, which is right for the body font (Lora); for handwritten figures, use the
   // handwriting font's, as the browser does.
   doc.findMath().compile().getMetrics();
-  for (const item of doc.math) handwritten.setFigureMetrics(item, adaptor, chtml);
+  for (const item of doc.math) handwritten.setFigureMetrics(item, chtml);
   await mathjax.handleRetriesFor(() => doc.render());
 
   // Node can't measure fonts, so MathJax guessed the width of text in math: drop the guess and let

@@ -2,7 +2,7 @@
  * The handwriting font, and handwritten diagrams drawn as inline SVG (<div class="hw-svg">).
  * Loaded on posts with `handwritten: true` in their front matter (see _includes/head.html).
  * Math in handwritten figures is styled by css/handwritten-math.css, which can be turned off.
- * Colours use the shared math palette, e.g. class="math-green" (defined in css/math.css).
+ * Colours use the shared math palette, e.g. class="math-green" (defined in css/colors.css).
  */
 
 /* Indie Flower, self-hosted (SIL Open Font License, see assets/fonts/indie-flower/OFL.txt).

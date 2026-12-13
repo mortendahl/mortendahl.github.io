@@ -50,7 +50,7 @@ A post can define its own TeX macros under `mathjax_macros` in its front matter,
 
 ### Colors
 
-Math is colored with CSS classes, `\class{math-blue}{...}` in TeX and `class="math-blue"` in handwritten SVG diagrams, so the shades are defined once in `css/math.css` and are the same in every post and figure. They're the colors of the original hand-drawn equation images, slightly darkened, and are used by role:
+Math is colored with CSS classes, `\class{math-blue}{...}` in TeX and `class="math-blue"` in handwritten SVG diagrams, so the shades are defined once in `css/colors.css` and are the same in every post and figure. They're the colors of the original hand-drawn equation images, slightly darkened, and are used by role:
 
 - `math-blue`: fixed public parameters, such as the modulus and generator ($$n$$ and $$g$$ in Paillier).
 - `math-green` and `math-brown`: a first and a second value that the explanation keeps apart, such as plaintexts $$x_1$$ and $$x_2$$.
@@ -149,7 +149,7 @@ MathJax is pinned to 4.1.3, and must be the same version in both places:
 - `js/mathjax/`: the browser files and fonts, used by `make serve` (the version is in `js/mathjax/VERSION`);
 - `package.json`: `@mathjax/src` and `@mathjax/mathjax-newcm-font`, used by `make build`, and `mathjax`, the browser files that `js/mathjax/` is copied from. All three at the same exact version, with no `^`.
 
-The handwritten figures rely on MathJax internals that a new version may change. `js/handwritten-math.js` adds a TeX post-filter that rewrites the parsed formula, and overrides the font metrics MathJax measured. `_scripts/prerender-math.js` and `_includes/mathjax.html` remove text and table widths MathJax wrote into the page. A stylesheet rule also depends on MathJax: `css/math.css` keeps inline math from making lines taller, which only works while MathJax doesn't break lines inside inline math. So treat an upgrade as a small project rather than a file copy:
+The handwritten figures rely on MathJax internals that a new version may change. `js/handwritten-math.js` adds a TeX post-filter that rewrites the parsed formula, and overrides the font metrics MathJax measured. `_scripts/prerender-math.js` and `_includes/mathjax.html` remove text and table widths MathJax wrote into the page. A stylesheet rule also depends on MathJax: `css/mathjax.css` keeps inline math from making lines taller, which only works while MathJax doesn't break lines inside inline math. So treat an upgrade as a small project rather than a file copy:
 
 1. Update the three versions in `package.json` and run `npm install`. Replace the files in `js/mathjax/` with the same files from `node_modules/mathjax/` (and `LICENSE`), and `js/mathjax/fonts/mathjax-newcm-font/` with `chtml.js`, `chtml/dynamic/` and `chtml/woff2/` from `node_modules/@mathjax/mathjax-newcm-font/`. Update `js/mathjax/VERSION`.
 2. Run `make build`: it fails on TeX errors, including errors from the filter.

@@ -32,6 +32,9 @@ mjx-container[jax="CHTML"][display="true"]:has(> mjx-math.hw) {
     white-space: nowrap;
     --math-text-font: 'Indie Flower', cursive;
 }
+/* a little less space after the paragraph that introduces a figure: the figure belongs to it. The
+   negative margin merges with the paragraph's 30px bottom margin, leaving 22px. */
+p + mjx-container[jax="CHTML"][display="true"]:has(> mjx-math.hw) { margin-top: -8px; }
 /* neutral colours; the others come from the shared math palette (math-blue, math-green, ...) */
 .hw .c-black  { color: #222; }
 .hw .c-grey   { color: #8c8c8c; }

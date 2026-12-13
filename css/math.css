@@ -21,3 +21,8 @@
    such as a fraction, still gets room. This assumes MathJax doesn't break lines inside inline math, which
    _includes/mathjax.html turns off; check this rule again if that changes. */
 mjx-container[jax="CHTML"]:not([display="true"]) { line-height: 0; }
+
+/* Display math gets the same space around it as a paragraph, whatever is next to it: MathJax's own 1em
+   left it closer to code blocks than to text. `body` makes this rule win over MathJax's stylesheet, which
+   comes later in the page. Handwritten figures set their own spacing in css/handwritten-math.css. */
+body mjx-container[jax="CHTML"][display="true"] { margin: 30px 0; }

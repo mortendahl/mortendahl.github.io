@@ -1,5 +1,5 @@
 /* Sidebar table of contents on posts (see _includes/toc.html).
-   Only shown on wide screens, where the post column leaves room on the right. */
+   Only shown on wide screens, where the post column leaves room on the left. */
 
 .post-toc {
     display: none;

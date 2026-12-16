@@ -23,7 +23,12 @@ layout: default
 <article>
     <div class="container">
         <div class="row post-row">
-            <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
+            <!-- Sidebar TOC; on wide screens this column replaces the left offset -->
+            <aside class="col-lg-2 post-toc">
+                {% unless page.toc == false %}{% include toc.html html=content min=3 %}{% endunless %}
+            </aside>
+
+            <div class="col-lg-8 col-lg-offset-0 col-md-10 col-md-offset-1 post-body">
 
 				{{ content }}
 
@@ -44,11 +49,6 @@ layout: default
 
             </div>
 
-            {% unless page.toc == false %}
-            <aside class="col-lg-2 post-toc">
-                {% include toc.html html=content min=3 %}
-            </aside>
-            {% endunless %}
         </div>
     </div>
 </article>

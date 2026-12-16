@@ -15,8 +15,19 @@
         display: none;
     }
 
+    /* Keep about 60px between the TOC and the post text. */
     .post-toc {
         display: block;
+        padding-right: 45px;
+    }
+}
+
+@media only screen and (min-width: 1400px) {
+    /* With room to spare outside the container, let the TOC extend into the
+       left margin rather than wrap more headings. */
+    .post-toc {
+        margin-left: -60px;
+        width: calc(16.66666667% + 60px);
     }
 }
 

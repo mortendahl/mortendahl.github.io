@@ -1,53 +1,24 @@
 {%- comment -%}
     Table of contents for a post, built at site build time from the ids that
-    kramdown gives to headings. Lists the two highest heading levels found
-    among h1-h3 (most posts use # and ##), nesting the second under the first.
-    Renders nothing when there are fewer than `min` entries.
+    kramdown gives to headings. Lists # (h1) headings with their ## (h2)
+    headings nested underneath. Renders nothing when there are fewer than
+    `min` entries.
 
     Usage: {% include toc.html html=content min=3 %}
 {%- endcomment -%}
 {%- assign toc_min = include.min | default: 3 -%}
 {%- assign toc_chunks = include.html | split: '<h' -%}
-
-{%- comment -%} First pass: which heading levels does the post use? {%- endcomment -%}
-{%- assign toc_levels = "" -%}
-{%- for toc_chunk in toc_chunks offset: 1 -%}
-    {%- assign toc_level = toc_chunk | slice: 0 -%}
-    {%- assign toc_attr = toc_chunk | slice: 1, 5 -%}
-    {%- if toc_attr == ' id="' and "123" contains toc_level -%}
-        {%- assign toc_levels = toc_levels | append: toc_level -%}
-    {%- endif -%}
-{%- endfor -%}
-
-{%- assign toc_sub = "" -%}
-{%- if toc_levels contains "1" -%}
-    {%- assign toc_top = "1" -%}
-    {%- if toc_levels contains "2" -%}{%- assign toc_sub = "2" -%}{%- elsif toc_levels contains "3" -%}{%- assign toc_sub = "3" -%}{%- endif -%}
-{%- elsif toc_levels contains "2" -%}
-    {%- assign toc_top = "2" -%}
-    {%- if toc_levels contains "3" -%}{%- assign toc_sub = "3" -%}{%- endif -%}
-{%- else -%}
-    {%- assign toc_top = "3" -%}
-{%- endif -%}
-
 {%- assign toc_count = 0 -%}
-{%- assign toc_level_list = toc_levels | split: "" -%}
-{%- for toc_level in toc_level_list -%}
-    {%- if toc_level == toc_top or toc_level == toc_sub -%}{%- assign toc_count = toc_count | plus: 1 -%}{%- endif -%}
-{%- endfor -%}
+{%- assign toc_li_open = false -%}
+{%- assign toc_sub_open = false -%}
 
-{%- comment -%} Second pass: emit the nested list. {%- endcomment -%}
-{%- if toc_count >= toc_min -%}
-<nav class="post-toc-nav" id="post-toc" aria-label="Table of contents">
-    <p class="post-toc-title">Contents</p>
-    <ul class="nav">
-    {%- assign toc_li_open = false -%}
-    {%- assign toc_sub_open = false -%}
+{%- capture toc_items -%}
     {%- for toc_chunk in toc_chunks offset: 1 -%}
         {%- assign toc_level = toc_chunk | slice: 0 -%}
         {%- assign toc_attr = toc_chunk | slice: 1, 5 -%}
         {%- unless toc_attr == ' id="' -%}{%- continue -%}{%- endunless -%}
-        {%- unless toc_level == toc_top or toc_level == toc_sub -%}{%- continue -%}{%- endunless -%}
+        {%- unless toc_level == "1" or toc_level == "2" -%}{%- continue -%}{%- endunless -%}
+        {%- assign toc_count = toc_count | plus: 1 -%}
 
         {%- assign toc_id = toc_chunk | split: 'id="' -%}
         {%- assign toc_id = toc_id[1] | split: '"' | first -%}
@@ -55,7 +26,7 @@
         {%- assign toc_open_tag = toc_head | split: '>' | first | append: '>' -%}
         {%- assign toc_text = toc_head | remove_first: toc_open_tag | strip_html | strip -%}
 
-        {%- if toc_level == toc_top -%}
+        {%- if toc_level == "1" -%}
             {%- if toc_sub_open -%}</ul>{%- assign toc_sub_open = false -%}{%- endif -%}
             {%- if toc_li_open -%}</li>{%- endif %}
         <li><a href="#{{ toc_id }}">{{ toc_text }}</a>
@@ -77,7 +48,14 @@
     {%- endif -%}
     {%- if toc_li_open %}
         </li>
-    {%- endif %}
+    {%- endif -%}
+{%- endcapture -%}
+
+{%- if toc_count >= toc_min -%}
+<nav class="post-toc-nav" id="post-toc" aria-label="Table of contents">
+    <p class="post-toc-title">Contents</p>
+    <ul class="nav">
+    {{- toc_items }}
     </ul>
 </nav>
 {%- endif -%}

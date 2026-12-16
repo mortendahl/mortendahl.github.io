@@ -5,7 +5,7 @@ subtitle:   "Private Data Aggregation on a Budget"
 date:       2019-01-09 12:00:00
 author:     "Morten Dahl"
 header-img: "assets/sda/constellation.png"
-summary:    "In this blog post we walk through a protocol suitable for secure aggregation with sporadic devices, explaining the hows and whys of several cryptographic techniques in the process."
+description: "In this blog post we walk through a protocol suitable for secure aggregation with sporadic devices, explaining the hows and whys of several cryptographic techniques in the process."
 ---
 
 <style>

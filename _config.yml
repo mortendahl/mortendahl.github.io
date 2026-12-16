@@ -24,10 +24,16 @@ exclude:
   - less
   - Makefile
   - docker.sh
+  - Dockerfile
   - README.md
   - LICENSE-THEME
 
 plugins: [jekyll-paginate, jekyll-feed]
+
+# The feed shows only each post's description, with a link to the post: feed readers
+# don't run MathJax, so math would show as raw TeX.
+feed:
+  excerpt_only: true
 
 gist:
   noscript: false
@@ -35,3 +41,7 @@ kramdown:
   input: GFM
   math_engine: mathjax
   syntax_highlighter: rouge
+
+# Draw display math on posts with `handwritten: true` as handwritten figures. Set to false to fall back to
+# plain MathJax, without any of the code that relies on MathJax internals (see README, "Turning off handwritten math").
+handwritten_mathjax: true

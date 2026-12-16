@@ -5,7 +5,7 @@ subtitle:   "Applications in Machine Learning"
 date:       2019-04-18 12:00:00
 author:     "Morten Dahl"
 header-img: "assets/paillier/autostereogram-tornado.jpg"
-summary:    "In the second part of the series on Paillier encryption we focus on it's use in privacy-preserving machine learning, including private predictions and secure aggregation for federated learning, and we go through how a bit of interaction allows us to support more operations and build general two-party secure computation."
+description: "In the second part of the series on Paillier encryption we focus on it's use in privacy-preserving machine learning, including private predictions and secure aggregation for federated learning, and we go through how a bit of interaction allows us to support more operations and build general two-party secure computation."
 ---
 
 <style>

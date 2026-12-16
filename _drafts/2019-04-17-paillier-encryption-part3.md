@@ -5,7 +5,7 @@ subtitle:   "Security and Algebraic Interpretation"
 date:       2019-04-17 12:00:00
 author:     "Morten Dahl"
 header-img: "assets/paillier/autostereogram-hidden-treasures.jpg"
-summary:    "Having seen the basics of Paillier encryption and how it may be used, in this third part of the series we look at why it is believe to be security. We also extend our understanding of the scheme through an algebraic interpretation, revealing an underlying mathematical structure that gives better insight into what is doing on."
+description: "Having seen the basics of Paillier encryption and how it may be used, in this third part of the series we look at why it is believe to be security. We also extend our understanding of the scheme through an algebraic interpretation, revealing an underlying mathematical structure that gives better insight into what is doing on."
 ---
 
 <style>

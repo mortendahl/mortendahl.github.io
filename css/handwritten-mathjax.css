@@ -1,0 +1,53 @@
+/*
+ * Handwritten figures written in TeX: display math on posts with `handwritten: true`, drawn in the
+ * handwriting font by js/handwritten-mathjax.js while MathJax does the layout. The filter marks a figure's
+ * math element with class "hw"; display math with \class{no-handwritten}{...} isn't marked.
+ * Loaded on posts with `handwritten: true` (see _includes/head.html), unless _config.yml turns handwritten
+ * math off (`handwritten_mathjax: false`); without this file, figures are plain MathJax display math.
+ * Rules for all math go in css/mathjax.css instead, and the colors in css/colors.css.
+ *
+ * js/handwritten-mathjax.js sets how large figures are drawn (FIGURE_SIZE, ONE_LINE_FIGURE_SIZE): set
+ * their size there, not here. Sizes in em below are relative to the figure's box, which those don't
+ * change, so the spacing is the same for every figure.
+ */
+
+/* the figure */
+mjx-container[jax="CHTML"][display="true"]:has(> mjx-math.hw) {
+    width: max-content;
+    max-width: 100%;
+    /* the same as paragraphs, so a figure has the same space around it whatever is next to it */
+    margin: 30px auto;
+    /* room for the handwriting font's long descenders, which reach below MathJax's box: the horizontal
+       scroll box clips anything outside it. Nothing reaches above the box, which already has room. */
+    padding: 0.02em 0 0.45em;
+    overflow-x: auto;
+    font-family: 'Indie Flower', cursive;
+    letter-spacing: 0.05em;
+    word-spacing: 0.05em;
+    /* MathJax places every symbol itself. A line height here would only add an empty text line around
+       the figure's baseline, which sits near the bottom of a one-line figure and pushes it up. */
+    line-height: 0;
+    color: #8c8c8c;
+    -webkit-text-stroke: 0.03em currentColor;
+    white-space: nowrap;
+    --math-text-font: 'Indie Flower', cursive;
+}
+/* a little less space after the paragraph that introduces a figure: the figure belongs to it. The
+   negative margin merges with the paragraph's 30px bottom margin, leaving 22px. */
+p + mjx-container[jax="CHTML"][display="true"]:has(> mjx-math.hw) { margin-top: -8px; }
+/* neutral colours; the others come from the shared math palette (math-blue, math-green, ...) */
+.hw .c-black  { color: #222; }
+.hw .c-grey   { color: #8c8c8c; }
+
+/* text in math uses the text font around it: the handwriting font in figures, the body font elsewhere.
+   MathJax can't tell the font when rendering at build time, so it's set here. */
+body { --math-text-font: 'Lora', 'Times New Roman', serif; }
+mjx-container[jax="CHTML"] mjx-utext { font-family: var(--math-text-font) !important; }
+
+/* MathJax does the layout and js/handwritten-mathjax.js turns every symbol into handwritten text,
+   with these classes on operators */
+.hw mjx-utext { letter-spacing: 0.05em; }
+.hw .hw-rel { margin: 0 0.5em; }
+.hw .hw-bin { margin: 0 0.35em; }
+.hw .hw-punct { margin-right: 0.4em; }
+.hw .hw-note { font-size: 80%; }

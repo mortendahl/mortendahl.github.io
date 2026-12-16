@@ -77,3 +77,8 @@
 
 <!-- Custom Theme JavaScript -->
 <script src="{{ "/js/clean-blog.min.js " | prepend: site.baseurl }}"></script>
+
+{% if page.layout == "post" %}
+<!-- Post table of contents -->
+<script src="{{ "/js/toc.js" | prepend: site.baseurl }}"></script>
+{% endif %}

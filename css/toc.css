@@ -1,0 +1,94 @@
+/* Sidebar table of contents on posts (see _includes/toc.html).
+   Only shown on wide screens, where the post column leaves room on the left. */
+
+.post-toc {
+    display: none;
+}
+
+@media only screen and (min-width: 1200px) {
+    /* Make the columns stretch to the full post height so the TOC can stick. */
+    .post-row {
+        display: flex;
+    }
+    .post-row:before,
+    .post-row:after {
+        display: none;
+    }
+
+    /* Keep about 60px between the TOC and the post text. */
+    .post-toc {
+        display: block;
+        padding-right: 45px;
+    }
+}
+
+@media only screen and (min-width: 1400px) {
+    /* With room to spare outside the container, let the TOC extend into the
+       left margin rather than wrap more headings. */
+    .post-toc {
+        margin-left: -60px;
+        width: calc(16.66666667% + 60px);
+    }
+}
+
+.post-toc-nav {
+    position: -webkit-sticky;
+    position: sticky;
+    top: 90px;
+    max-height: calc(100vh - 110px);
+    overflow-y: auto;
+    margin-top: 30px;
+    font-family: 'Open Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.post-toc-title {
+    margin: 0 0 8px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #404040;
+}
+
+.post-toc-nav .nav {
+    padding-left: 0;
+    border-left: 1px solid #eee;
+}
+
+.post-toc-nav .nav .nav {
+    border-left: none;
+}
+
+.post-toc-nav .nav > li > a {
+    display: block;
+    margin-left: -1px;
+    padding: 4px 0 4px 12px;
+    border-left: 2px solid transparent;
+    color: #808080;
+}
+
+.post-toc-nav .nav .nav > li > a {
+    padding-left: 24px;
+    font-size: 12px;
+}
+
+.post-toc-nav .nav > li > a:hover,
+.post-toc-nav .nav > li > a:focus {
+    background: none;
+    color: #0085A1;
+}
+
+/* Current section, marked by Bootstrap's scrollspy (js/toc.js). The parent of
+   an active sub-section is darkened; the innermost active entry gets the bar. */
+.post-toc-nav .nav > li.active > a {
+    color: #404040;
+}
+
+.post-toc-nav .nav > li.active:not(:has(li.active)) > a,
+.post-toc-nav .nav .nav > li.active > a {
+    border-left-color: #0085A1;
+    color: #0085A1;
+    font-weight: 600;
+}

@@ -22,8 +22,12 @@ layout: default
 <!-- Post Content -->
 <article>
     <div class="container">
-        <div class="row">
-            <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
+        <div class="row post-row">
+            <aside class="col-lg-2 post-toc">
+                {% unless page.toc == false %}{% include toc.html html=content min=3 %}{% endunless %}
+            </aside>
+
+            <div class="col-lg-8 col-lg-offset-0 col-md-10 col-md-offset-1 post-body">
 
 				{{ content }}
 
@@ -43,6 +47,7 @@ layout: default
                 </ul>
 
             </div>
+
         </div>
     </div>
 </article>

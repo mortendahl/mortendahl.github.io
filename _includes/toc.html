@@ -1,0 +1,61 @@
+{%- comment -%}
+    Table of contents for a post, built at site build time from the ids that
+    kramdown gives to headings. Lists # (h1) headings with their ## (h2)
+    headings nested underneath. Renders nothing when there are fewer than
+    `min` entries.
+
+    Usage: {% include toc.html html=content min=3 %}
+{%- endcomment -%}
+{%- assign toc_min = include.min | default: 3 -%}
+{%- assign toc_chunks = include.html | split: '<h' -%}
+{%- assign toc_count = 0 -%}
+{%- assign toc_li_open = false -%}
+{%- assign toc_sub_open = false -%}
+
+{%- capture toc_items -%}
+    {%- for toc_chunk in toc_chunks offset: 1 -%}
+        {%- assign toc_level = toc_chunk | slice: 0 -%}
+        {%- assign toc_attr = toc_chunk | slice: 1, 5 -%}
+        {%- unless toc_attr == ' id="' -%}{%- continue -%}{%- endunless -%}
+        {%- unless toc_level == "1" or toc_level == "2" -%}{%- continue -%}{%- endunless -%}
+        {%- assign toc_count = toc_count | plus: 1 -%}
+
+        {%- assign toc_id = toc_chunk | split: 'id="' -%}
+        {%- assign toc_id = toc_id[1] | split: '"' | first -%}
+        {%- assign toc_head = toc_chunk | split: '</h' | first -%}
+        {%- assign toc_open_tag = toc_head | split: '>' | first | append: '>' -%}
+        {%- assign toc_text = toc_head | remove_first: toc_open_tag | strip_html | strip -%}
+
+        {%- if toc_level == "1" -%}
+            {%- if toc_sub_open -%}</ul>{%- assign toc_sub_open = false -%}{%- endif -%}
+            {%- if toc_li_open -%}</li>{%- endif %}
+        <li><a href="#{{ toc_id }}">{{ toc_text }}</a>
+            {%- assign toc_li_open = true -%}
+        {%- else -%}
+            {%- unless toc_li_open %}
+        <li>
+                {%- assign toc_li_open = true -%}
+            {%- endunless -%}
+            {%- unless toc_sub_open %}
+            <ul class="nav">
+                {%- assign toc_sub_open = true -%}
+            {%- endunless %}
+                <li><a href="#{{ toc_id }}">{{ toc_text }}</a></li>
+        {%- endif -%}
+    {%- endfor -%}
+    {%- if toc_sub_open %}
+            </ul>
+    {%- endif -%}
+    {%- if toc_li_open %}
+        </li>
+    {%- endif -%}
+{%- endcapture -%}
+
+{%- if toc_count >= toc_min -%}
+<nav class="post-toc-nav" id="post-toc" aria-label="Table of contents">
+    <p class="post-toc-title">Contents</p>
+    <ul class="nav">
+    {{- toc_items }}
+    </ul>
+</nav>
+{%- endif -%}

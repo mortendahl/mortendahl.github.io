@@ -70,6 +70,10 @@ async function renderPage(html) {
     });
   }
 
+  // MathJax copies each formula's TeX onto every part of it (data-latex), for its menu and explorer,
+  // which the site doesn't load. Dropping them makes a math page about a fifth smaller.
+  for (const item of doc.math) dropLatex(item.typesetRoot);
+
   adaptor.append(adaptor.head(doc.document), chtml.styleSheet(doc));
   const out = adaptor.doctype(doc.document) + '\n' + adaptor.outerHTML(adaptor.root(doc.document)) + '\n';
 
@@ -82,6 +86,12 @@ async function renderPage(html) {
   }
 
   return { out, count: Array.from(doc.math).length, errors };
+}
+
+function dropLatex(node) {
+  if (adaptor.kind(node) === '#text' || adaptor.kind(node) === '#comment') return;
+  adaptor.removeAttribute(node, 'data-latex');
+  for (const child of adaptor.childNodes(node)) dropLatex(child);
 }
 
 // Handwritten figures: the same steps as the browser does during `make serve` (see _includes/mathjax.html).

@@ -46,7 +46,7 @@ The settings (TeX delimiters, a post's `mathjax_macros`, where MathJax's fonts a
 
 The RSS feed (`feed.xml`) isn't rendered, and feed readers don't run MathJax, so math would show as raw TeX there. Instead, the feed shows only each post's `description` (the summary every post has in its front matter, which the front page also shows), with a link to the post. This is set for the whole site in `_config.yml` (`feed: excerpt_only: true`), so new posts need nothing extra.
 
-A post can define its own TeX macros under `mathjax_macros` in its front matter, written without the leading backslash and in single quotes so YAML keeps the backslashes, e.g. `x: '\class{math-green}{x}'` lets the post write `\x` for a green x. A macro with arguments is a list of the definition and the number of arguments, e.g. `arr: ['\mathrel{\class{math-#1}{\longmapsto}}', 1]` lets the post write `\arr{blue}` for a blue arrow. See the Paillier part 1 and Secure Aggregation part 1 posts for examples.
+A post can define its own TeX macros under `mathjax_macros` in its front matter, written without the leading backslash and in single quotes so YAML keeps the backslashes, e.g. `x: '\class{math-green}{x}'` lets the post write `\x` for a green x. A macro with arguments is a list of the definition and the number of arguments, e.g. `arr: ['\mathrel{\class{math-#1}{\longmapsto}}', 1]` lets the post write `\arr{blue}` for a blue arrow.
 
 ### Colors
 
@@ -153,7 +153,7 @@ The handwritten figures rely on MathJax internals that a new version may change.
 
 1. Update the three versions in `package.json` and run `npm install`. Replace the files in `js/mathjax/` with the same files from `node_modules/mathjax/` (and `LICENSE`), and `js/mathjax/fonts/mathjax-newcm-font/` with `chtml.js`, `chtml/dynamic/` and `chtml/woff2/` from `node_modules/@mathjax/mathjax-newcm-font/`. Update `js/mathjax/VERSION`.
 2. Run `make build`: it fails on TeX errors, including errors from the filter.
-3. Look at Paillier part 1 and Secure Aggregation part 1 with both `make serve` and `make preview`: even line spacing in paragraphs with inline math, text in the handwriting font in figures, brackets that cover their contents, and the same result in both.
+3. Look at Paillier part 1 and Secure Aggregation part 1 with both `make serve` and `make preview`, and check that they look the same in both.
 
 If the handwritten figures don't work with the new version and fixing them can wait, set `handwritten_mathjax: false` (see "Turning off handwritten math") and upgrade anyway.
 

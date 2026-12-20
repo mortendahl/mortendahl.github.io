@@ -1,0 +1,62 @@
+# Build the site with `make build`, which renders the math into the pages, and publish it on GitHub Pages.
+# Every branch is built, so a TeX error shows up before it reaches master; only master is published.
+#
+# Publishing needs the repository's Pages source set to "GitHub Actions" (Settings > Pages > Build and
+# deployment). With the source still on "Deploy from a branch", GitHub keeps building master itself, with
+# the math rendered in the browser, and the deploy job below fails.
+name: Pages
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One publish at a time, and don't cancel one that has started
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+          bundler-cache: true # bundle install, cached
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: npm
+
+      - run: npm ci
+
+      # Fails on a TeX error or an undefined macro (see _scripts/prerender-math.js)
+      - run: make build
+        env:
+          # lets jekyll-github-metadata (part of the github-pages gem) read the repository without
+          # hitting GitHub's rate limit for anonymous requests
+          JEKYLL_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    if: github.ref == 'refs/heads/master'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

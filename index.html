@@ -17,7 +17,7 @@ github:      "mortendahl"
         {% endif %}
     </a>
     <p class="post-meta">by {% if post.author %}{{ post.author }}{% else %}{{ site.title }}{% endif %} on {{ post.date | date: "%B %-d, %Y" }}</p>
-    <p class="post-summary">{% if post.summary %}{{ post.summary }}{% endif %}</p>
+    <p class="post-summary">{% if post.description %}{{ post.description }}{% endif %}</p>
 </div>
 <hr>
 {% endfor %}

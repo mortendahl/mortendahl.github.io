@@ -4,8 +4,40 @@ title:      "Secure Aggregation, Part 1"
 subtitle:   "Fully Decentralized for Stable Parties"
 date:       2019-01-02 12:00:00
 author:     "Morten Dahl"
+handwritten: true
+mathjax:    true
+mathjax_macros:
+  # helpers: \vect{color}{label}{entries} is a labeled column vector, \arr{color} a colored arrow,
+  # \wt{3} a weight, \w the weight vector, \ws{...} a matrix with one colored column per party
+  vect: ['\overset{#2}{\class{math-#1}{\begin{bmatrix}#3\end{bmatrix}}}', 3]
+  arr: ['\mathrel{\class{math-#1}{\longmapsto}}', 1]
+  wt: ['\cdot \class{c-black}{#1}', 1]
+  w: '\overset{w}{\class{c-black}{\begin{bmatrix}3\\2\\1\end{bmatrix}}}'
+  ws: ['\class{c-grey}{\begin{bmatrix} \class{math-blue}{#1} & \class{math-green}{#2} & \class{math-orange}{#3} \\ \class{math-blue}{#4} & \class{math-green}{#5} & \class{math-orange}{#6} \end{bmatrix}}', 6]
+  row: ['\left(\; #1 + #2 + #3 \;\right)', 3]
+  col: ['\left(\;\begin{array}{c} #1 \wt{3} \\ + \\ #2 \wt{2} \\ + \\ #3 \wt{1} \end{array}\;\right)', 3]
+  share: ['\class{math-#1}{\overset{\scriptsize\text{share}}{\longmapsto}}', 1]
+  wsum: ['\class{math-#1}{\Big\downarrow}\,{\scriptsize\begin{array}{l}\text{weighted}\\[-0.3em]\text{sum}\end{array}}', 1]
+  reconstruct: '\class{math-purple}{\overset{\scriptsize\text{reconstruct}}{\longmapsto}}'
+  # the example's values, defined once; macro names can only contain letters, so a, b, c stand for 0, 1, 2
+  xa: '\vect{blue}{x_0}{1\\2}'
+  xb: '\vect{green}{x_1}{10\\20}'
+  xc: '\vect{orange}{x_2}{100\\200}'
+  saa: '\vect{blue}{s_{00}}{465\\447}'
+  sab: '\vect{blue}{s_{01}}{644\\280}'
+  sac: '\vect{blue}{s_{02}}{894\\276}'
+  sba: '\vect{green}{s_{10}}{314\\679}'
+  sbb: '\vect{green}{s_{11}}{943\\883}'
+  sbc: '\vect{green}{s_{12}}{755\\460}'
+  sca: '\vect{orange}{s_{20}}{470\\455}'
+  scb: '\vect{orange}{s_{21}}{997\\496}'
+  scc: '\vect{orange}{s_{22}}{635\\250}'
+  ta: '\vect{purple}{t_0}{491\\151}'
+  tb: '\vect{purple}{t_1}{811\\99}'
+  tc: '\vect{purple}{t_2}{823\\997}'
+  'y': '\vect{purple}{y}{123\\246}'
 header-img: "assets/sda/constellation.png"
-summary:    "In this series of blog posts we go through how modern cryptography can be used to perform secure aggregation for private analytics and federated learning. As we will see, the right approach depends on the concrete scenario, and in this first part we start with the simpler case consisting of a network of stable parties."
+description: "In this series of blog posts we go through how modern cryptography can be used to perform secure aggregation for private analytics and federated learning. As we will see, the right approach depends on the concrete scenario, and in this first part we start with the simpler case consisting of a network of stable parties."
 ---
 
 <style>
@@ -105,7 +137,10 @@ For instance, secret `x0` may be shared into `[s00, s01, s02]`, where `s00` is t
 
 
 
-<img src="/assets/sda/simple-share.png" style="width: 50%;"/>
+$$
+\xa \arr{blue} \saa , \sab , \sac
+$$
+
 <!-- <img src="/assets/sda/share.png" style="width: 40%"/> -->
 
 We also take advantage of the fact that the scheme allows us to compute on secret values by computing on the shares, i.e. while they remain encrypted. In particular, that we can compute a weighted sum of secret values by computing a weighted sum over each corresponding set of shares.
@@ -118,15 +153,37 @@ def weighted_sum(shares, weights):
 
 For instance, say we have shared three secrets `x0`, `x1`, and `x2`:
 
-<img src="/assets/sda/example-step1.png" style="width: 50%;"/>
+$$
+\begin{array}{ccccccc}
+\xa & \arr{blue} & \saa & , & \sab & , & \sac \\[0.6em]
+\xb & \arr{green} & \sba & , & \sbb & , & \sbc \\[0.6em]
+\xc & \arr{orange} & \sca & , & \scb & , & \scc
+\end{array}
+$$
 
 By computing a weighted sum over each set of shares:
 
-<img src="/assets/sda/example-step2.png" style="width: 50%;"/>
+$$
+\begin{array}{ccccc}
+\saa & , & \sab & , & \sac \\[0.6em]
+\sba & , & \sbb & , & \sbc \\[0.6em]
+\sca & , & \scb & , & \scc
+\end{array}
+$$
+
+$$
+\begin{array}{ccccc}
+\ws{465}{314}{470}{447}{679}{455} & \cdot & \w & \arr{blue} & \ta \\[0.6em]
+\ws{644}{943}{997}{280}{883}{496} & \cdot & \w & \arr{green} & \tb \\[0.6em]
+\ws{894}{755}{635}{276}{460}{250} & \cdot & \w & \arr{orange} & \tc
+\end{array}
+$$
 
 we then end up with shares `t0`, `t1`, and `t2` of the weighted sum `(x0 * w0) + (x1 * w1) + (x2 * w2)`:
 
-<img src="/assets/sda/example-step3.png" style="width: 50%;"/>
+$$
+\ta + \tb + \tc \arr{purple} \y
+$$
 
 
 For simplicity we here assume three data owners, but the same approach works for any number of owners.
@@ -135,7 +192,7 @@ For simplicity we here assume three data owners, but the same approach works for
 
 In the first step, each data owner secret shares its input and sends a share to each of the other owners (including keeping one for itself).
 
-<img src="/assets/sda/simple-step1.png" style="width: 40%"/>
+<div class="hw-svg" style="max-width: 400px">{% include diagrams/sda/network.svg %}</div>
 
 Once all shares have been distributed, i.e. every owner has a share from every other owner, they each compute a weighted sum. These sums are in fact shares of the output, which they send to the output receiver.
 
@@ -194,15 +251,37 @@ We can look at a concrete execution to better see how and why this works. Here, 
 
 In the first step, each data owner shares its input vector into three random vectors, resulting in an imaginary `(3, 3, 2)` tensor `s`. For instance, sharing `x0` results in `s00`, `s01`, and `s02` where `s00 + s01 + s02 == x0` (modulus `Q`).
 
-<img src="/assets/sda/example-step1.png" style="width: 50%;"/>
+$$
+\begin{array}{ccccccc}
+\xa & \arr{blue} & \saa & , & \sab & , & \sac \\[0.6em]
+\xb & \arr{green} & \sba & , & \sbb & , & \sbc \\[0.6em]
+\xc & \arr{orange} & \sca & , & \scb & , & \scc
+\end{array}
+$$
 
 In the next step, each owner then computes a weighted sum across one of the three columns, resulting in three new vectors `t0`, `t1`, and `t2`.
 
-<img src="/assets/sda/example-step2.png" style="width: 50%;"/>
+$$
+\begin{array}{ccccc}
+\saa & , & \sab & , & \sac \\[0.6em]
+\sba & , & \sbb & , & \sbc \\[0.6em]
+\sca & , & \scb & , & \scc
+\end{array}
+$$
+
+$$
+\begin{array}{ccccc}
+\ws{465}{314}{470}{447}{679}{455} & \cdot & \w & \arr{blue} & \ta \\[0.6em]
+\ws{644}{943}{997}{280}{883}{496} & \cdot & \w & \arr{green} & \tb \\[0.6em]
+\ws{894}{755}{635}{276}{460}{250} & \cdot & \w & \arr{orange} & \tc
+\end{array}
+$$
 
 In the final step these three vectors are added together by the output receiver.
 
-<img src="/assets/sda/example-step3.png" style="width: 50%;"/>
+$$
+\ta + \tb + \tc \arr{purple} \y
+$$
 
 While this protocol already offers good performance, it can also be significantly optimized if we are willing to make some assumptions about the scenario in which it is used and the reliability of the parties involved. In particular, in the following sections we shall see how communication can be reduced significantly if it is repeatedly executed by the same parties.
 
@@ -221,29 +300,55 @@ it unfortunately also has a serious problem if we were to use it across e.g. the
 
 Say our goal is to compute `y` as defined by following expression, i.e. as the weighted sum of vectors `x0`, `x1`, `x2` using weights `3`, `2`, `1` respectively:
 
-<img src="/assets/sda/basic-idea0.png" style="width: 60%;"/>
+$$
+\xa \wt{3} + \xb \wt{2} + \xc \wt{1} = \y
+$$
 
 This can be done  by the following
 
 In the next section it will become obvious why one would do so, you could replace 
 
-<img src="/assets/sda/basic-idea1.png" style="width: 50%;"/>
+$$
+\begin{array}{ccccccc}
+\xa & = & \saa & + & \sab & + & \sac \\[0.6em]
+\xb & = & \sba & + & \sbb & + & \sbc \\[0.6em]
+\xc & = & \sca & + & \scb & + & \scc
+\end{array}
+$$
 
 cd
 
-<img src="/assets/sda/basic-idea2.png" style="width: 60%;"/>
+$$
+\begin{array}{cc}
+\row{\saa}{\sab}{\sac} \wt{3} & \\[0.3em]
++ & \\[0.3em]
+\row{\sba}{\sbb}{\sbc} \wt{2} & = \quad \y \\[0.3em]
++ & \\[0.3em]
+\row{\sca}{\scb}{\scc} \wt{1} &
+\end{array}
+$$
 
 cdscd
 
-<img src="/assets/sda/basic-idea3.png" style="width: 70%;"/>
+$$
+\col{\saa}{\sba}{\sca} + \col{\sab}{\sbb}{\scb} + \col{\sac}{\sbc}{\scc} = \y
+$$
 
 cdscds
 
-<img src="/assets/sda/basic-idea4.png" style="width: 70%;"/>
+$$
+\begin{array}{ccc}
+\col{\saa}{\sba}{\sca} & \col{\sab}{\sbb}{\scb} & \col{\sac}{\sbc}{\scc} \\[0.3em]
+\Vert & \Vert & \Vert \\[0.3em]
+\ta & \tb & \tc
+\end{array}
+$$
 
 cdscds
 
-<img src="/assets/sda/basic-idea5.png" style="width: 55%;"/>
+$$
+\ta + \tb + \tc = \y
+$$
 
 
 # Optimizing For Server Setting
@@ -521,5 +626,13 @@ def weighted_sum(shares, weights):
     return np.dot(shares_as_matrix, weights) % Q
 ```
 
-<img src="/assets/sda/simple.png" style="width: 75%;"/>
+$$
+\begin{array}{ccccccccc}
+\xa & \share{blue} & \saa & , & \sab & , & \sac & & \\[0.6em]
+\xb & \share{green} & \sba & , & \sbb & , & \sbc & & \\[0.6em]
+\xc & \share{orange} & \sca & , & \scb & , & \scc & & \\[0.6em]
+& & \wsum{blue} & & \wsum{green} & & \wsum{orange} & & \\[0.6em]
+& & \ta & , & \tb & , & \tc & \reconstruct & \y
+\end{array}
+$$
 

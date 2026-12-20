@@ -1,0 +1,20 @@
+/*
+ * Handwritten diagrams drawn as inline SVG (<div class="hw-svg">), in the handwriting font from
+ * css/handwritten.css. Loaded on posts with `handwritten: true` in their front matter (see
+ * _includes/head.html). Colors use the shared palette, e.g. class="math-green" (defined in css/colors.css).
+ */
+
+/* inline SVG drawings (network diagrams), kept in _includes/diagrams/ (see README, "Diagrams").
+   Sizes are in the drawing's own units (its viewBox), so a drawing scales as a whole. */
+.hw-svg {
+    margin: 0.8em auto;
+    padding: 0.4em 0 0.3em;
+    font-family: 'Indie Flower', cursive;
+    color: #8c8c8c;
+}
+.hw-svg svg { display: block; width: 100%; height: auto; margin: 0 auto; }
+.hw-svg svg text { fill: currentColor; stroke: currentColor; stroke-width: 0.6; letter-spacing: 1.1px; }
+/* a line's color comes from its math-* class. Arrowheads take the color of their line (stroke="context-stroke"
+   in the drawing), which only works when that color is an actual value: currentColor would be the arrowhead's
+   own color, grey. */
+.hw-svg svg .line { fill: none; stroke: var(--math-color, currentColor); stroke-width: 3.2; stroke-linecap: round; }

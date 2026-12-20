@@ -5,7 +5,7 @@ subtitle:   "Efficient Implementation"
 date:       2019-06-16 12:00:00
 author:     "Morten Dahl"
 header-img: "assets/paillier/autostereogram-mars-rover.jpeg"
-summary:    "In the first path of the series we gave a complete but simple Python implementation of Paillier encryption, without typical optimizations in order to stay focused. In the fourth part of series we look at these optimizations and justify them through concrete benchmarks using Rust."
+description: "In the first path of the series we gave a complete but simple Python implementation of Paillier encryption, without typical optimizations in order to stay focused. In the fourth part of series we look at these optimizations and justify them through concrete benchmarks using Rust."
 ---
 
 <style>

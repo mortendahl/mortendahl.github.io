@@ -2,9 +2,10 @@
 Included only on pages with `mathjax: true` in their front matter.
 
 The MathJax settings live in the JSON block below so that both ways of rendering use the same ones:
-- by default (`make serve`, and GitHub Pages' own build) MathJax renders the math in the browser;
-- with `make build`, which sets `prerender_math` via _config.prerender.yml, `_scripts/prerender-math.js`
-  renders the math into the page as HTML and CSS and removes this block, so readers don't run MathJax.
+- by default (`make serve`) MathJax renders the math in the browser;
+- with `make build`, which the site is published with (.github/workflows/pages.yml) and which sets
+  `prerender_math` via _config.prerender.yml, `_scripts/prerender-math.js` renders the math into the page
+  as HTML and CSS and removes this block, so readers don't run MathJax.
 
 Both use MathJax's CHTML output, without line breaking inside inline math (the browser and the build
 would break lines differently). On posts with handwritten figures (`handwritten: true`), unless the site

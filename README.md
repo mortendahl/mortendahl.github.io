@@ -29,7 +29,11 @@ make preview
 
 This runs `make build` and serves the result at http://localhost:4000 without rebuilding, so rerun it after changes. Use `make build` alone to only build into `_site/`.
 
-The Gemfile uses the `github-pages` gem, so the local build uses the same gem versions as the live GitHub Pages build.
+The Gemfile uses the `github-pages` gem, so the local build uses the same gem versions as GitHub Pages.
+
+### Publishing
+
+The GitHub Actions workflow in `.github/workflows/pages.yml` runs `make build` on every push to any branch, so a TeX error fails that branch's build, and publishes the result on GitHub Pages when the push is to `master`. For that, the repository's Pages source must be "GitHub Actions" (Settings > Pages > Build and deployment). With it on "Deploy from a branch", GitHub builds `master` itself instead, with the math rendered in the browser, and the workflow's deploy step fails.
 
 ## Math
 
@@ -39,8 +43,8 @@ MathJax is loaded only on pages that ask for it. Add `mathjax: true` to a post's
 
 Math is rendered in one of two ways, both using MathJax 4.1.3's CHTML output (HTML and CSS, with MathJax's own web fonts) and the same settings:
 
-- `make serve` (development): MathJax renders the math in the browser, so changes show up as soon as you save. GitHub Pages' own build also works this way.
-- `make build` and `make preview` (production): Jekyll builds with `_config.prerender.yml` added, which leaves out the MathJax script, then `_scripts/prerender-math.js` renders the math into each page, with hidden MathML for screen readers. Readers don't load or run MathJax, only its fonts, and math shows even with JavaScript off. A TeX error, including an undefined macro, fails the build instead of showing up in red on the page.
+- `make serve` (development): MathJax renders the math in the browser, so changes show up as soon as you save. GitHub Pages' own build from a branch would also work this way.
+- `make build` and `make preview` (production, and what the site is published with): Jekyll builds with `_config.prerender.yml` added, which leaves out the MathJax script, then `_scripts/prerender-math.js` renders the math into each page, with hidden MathML for screen readers. Readers don't load or run MathJax, only its fonts, and math shows even with JavaScript off. A TeX error, including an undefined macro, fails the build instead of showing up in red on the page.
 
 The settings (TeX delimiters, a post's `mathjax_macros`, where MathJax's fonts are, and whether the page has handwritten math) are written once into each math page by `_includes/mathjax.html`, and both ways read them from there. On posts with `handwritten: true`, both also draw display math as handwritten figures (see "Handwritten figures"); everything else is plain MathJax.
 
